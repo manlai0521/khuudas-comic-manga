@@ -402,7 +402,8 @@ let rd={mode:store.get('mode','vert'),page:0,ch:null};
 let pend=[],covFile=null,editId=null;
 
 /* ---------- helpers ---------- */
-const S=()=>[...series.values()];
+const BUILT=(/*BUILTIN*/[{"id": "b-nuuts-tovchoo", "title": "Монголын нууц товчоо", "href": "nuuts-tovchoo/", "cover": "nuuts-tovchoo/cover-v.jpg", "desc": "Чингис хааны угсаа, амьдралыг өгүүлсэн XIII зууны түүхэн сурвалж бичиг. Бүрэн эхээр, §1–282.", "nch": 29, "npn": 280}, {"id": "b-modun-shanyui", "title": "Модун шаньюй", "href": "modun-shanyui/", "cover": "modun-shanyui/cover-v.jpg", "desc": "Хүннү гүрнийг байгуулсан шаньюйн түүх. МЭӨ 209–174.", "nch": 3, "npn": 42}]/*END*/).map((x,i)=>({...x,type:'manga',dir:'ltr',author:'',genres:['Монгол түүх'],coverUrl:null,updatedAt:9e15-i,builtin:1}));
+const S=()=>[...BUILT,...series.values()];
 const chOf=sid=>[...chapters.values()].filter(c=>c.seriesId===sid).sort((a,b)=>(a.num??0)-(b.num??0));
 const typeName=t=>t==='manga'?'Манга':'Комик';
 const numTxt=n=>Number.isFinite(+n)?String(+n):'';
@@ -412,7 +413,8 @@ function status(t){const e=$('status');e.textContent=t||'';e.classList.toggle('h
 /* ---------- library ---------- */
 function renderStats(){
   let p=0;for(const c of chapters.values())p+=(c.pages||[]).length;
-  $('stS').textContent=series.size;$('stC').textContent=chapters.size;$('stP').textContent=p;
+  for(const b of BUILT)p+=b.npn;
+  $('stS').textContent=series.size+BUILT.length;$('stC').textContent=chapters.size+BUILT.reduce((a,b)=>a+b.nch,0);$('stP').textContent=p;
 }
 function renderChips(){
   const g=new Map();
@@ -421,6 +423,7 @@ function renderChips(){
   $('chips').innerHTML=list.length?['<button class="chip'+(filt.genre?'':' on')+'" data-g="">Бүх төрөл зүйл</button>',...list.map(k=>`<button class="chip${filt.genre===k?' on':''}" data-g="${esc(k)}">${esc(k)}</button>`)].join(''):'';
 }
 function cardHTML(s){
+  if(s.builtin)return `<a class="card" href="${esc(s.href)}"><div class="cov"><img src="${esc(s.cover)}" alt="" loading="lazy"><span class="tag m">Манга</span></div><h3>${esc(s.title)}</h3><small>${s.nch} бүлэг · ${s.npn} самбар</small></a>`;
   const n=chOf(s.id).length;
   const cov=okUrl(s.coverUrl)?`<img src="${esc(s.coverUrl)}" alt="" loading="lazy">`:`<div class="ph">${esc(s.title)}</div>`;
   return `<a class="card" href="#s-${esc(s.id)}"><div class="cov">${cov}<span class="tag${s.type==='manga'?' m':''}">${typeName(s.type)}</span></div><h3>${esc(s.title)}</h3><small>${n} бүлэг${s.author?' · '+esc(s.author):''}</small></a>`;
@@ -435,7 +438,7 @@ function renderGrid(){
   const none=!list.length&&loaded;
   $('empty').classList.toggle('hide',!none);
   if(none){
-    const any=series.size>0;
+    const any=S().length>0;
     $('emptyH').textContent=any?'Тохирох цуврал олдсонгүй':(canEdit?'Сан одоохондоо хоосон байна':'Одоогоор цуврал нэмэгдээгүй байна');
     $('emptyP').textContent=any?'Хайлт эсвэл шүүлтүүрээ өөрчлөөд дахин үзнэ үү.':(canEdit?'Эхний цувралаа үүсгээд хавтас, бүлгийн хуудсуудаа зураг хэлбэрээр оруулаарай. JPG, PNG, WebP, GIF зураг тохирно.':'Шинэ комик, манга нэмэгдэхээр энд харагдана.');
     $('emptyUp').classList.toggle('hide',any||!canEdit);
@@ -501,7 +504,7 @@ function go(d){const c=chapters.get(rd.ch);if(!c)return;const n=(c.pages||[]).le
 /* ---------- upload ---------- */
 function fillSerSelect(pick){
   const cur=pick||$('cSer').value;
-  const list=S().sort((a,b)=>nat.compare(a.title,b.title));
+  const list=[...series.values()].sort((a,b)=>nat.compare(a.title,b.title));
   $('cSer').innerHTML=list.length?list.map(s=>`<option value="${esc(s.id)}">${esc(s.title)} (${typeName(s.type)})</option>`).join(''):'<option value="">Эхлээд цуврал үүсгэнэ үү</option>';
   if(cur&&series.has(cur))$('cSer').value=cur;
   suggestNum();
@@ -708,7 +711,7 @@ status('Сан ачаалж байна…');
     const d=await r.json();if(!r.ok)throw d;
     applyLib(d);
     status(mode==='none'?'Хадгалах сан (Vercel Blob) холбогдоогүй байна. README-ийн зааврын дагуу тохируулна уу.':'');
-  }catch{loaded=true;status('Санг ачаалж чадсангүй. Хуудсаа дахин ачаална уу.');refresh()}
+  }catch{loaded=true;status(BUILT.length?'':'Санг ачаалж чадсангүй. Хуудсаа дахин ачаална уу.');refresh()}
   if(mode&&mode!=='none'){try{await api('login');canEdit=true}catch{canEdit=false;if(key){key='';ss.set('key',null)}}}
   gateUI();refresh();route();
 })();}
