@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хуудас комик сан</title>
+<meta name="claude:search" content="Комик болон манга байршуулж, уншдаг вэб сайт. Цуврал үүсгэж хавтас, бүлэг, хуудсуудын зургийг байршуулна; уншигчид сангаас хайж, босоо гүйлгэх эсвэл хуудас хуудсаар, мангад баруунаас зүүн тийш уншина. Хөх, шар өнгөтэй, растр цэгэн хээтэй комик загвартай. Webtoon, manga reader, comic hosting site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121318);--ink:light-dark(#111216,#f2f2f4);--mute:light-dark(#5b5d66,#a5a7b2);
+--card:light-dark(#f3f3f6,#1c1d24);--line:light-dark(#111216,#3a3c48);
+--blue:#2340d8;--blue2:#1a2fa8;--yel:#ffd23f;--red:#ef3b2d;--paper:light-dark(#ffffff,#1a1b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Rubik,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.y{background:var(--yel);color:#111216;border-color:#111216;box-shadow:3px 3px 0 #111216}
+.btn.b{background:var(--blue);color:#fff;border-color:#111216;box-shadow:3px 3px 0 #111216}
+.btn.ghost{box-shadow:none;border-width:2px}
+.btn.del{color:var(--red);border-color:var(--red);box-shadow:none}
+.btn[disabled]{opacity:.5;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.btn:hover,.btn:active{transform:none}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2.5px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:38px;height:38px;background:var(--yel);border:2.5px solid #111216;border-radius:8px;font-style:normal;color:#111216;font-size:18px;transform:rotate(-6deg)}
+nav .links{display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500}
+nav .links a.on{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;border-bottom:2.5px solid #111216}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.16) 1.6px,transparent 2px) 0 0/14px 14px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{font-size:17px;max-width:46ch;opacity:.92;margin:18px 0 26px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.stat{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stat b{display:block;font-family:Unbounded,sans-serif;font-size:30px;color:var(--yel)}
+.stat span{font-size:14px;opacity:.85}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:480px}}
+
+/* library */
+.libhead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.libhead h2{font-size:clamp(28px,3.4vw,40px)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.seg{display:flex;border:2.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:42px;padding:0 16px;border:0;background:transparent;color:var(--ink);font-weight:500}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+input[type=search],input[type=text],input[type=number],select,textarea{min-height:44px;padding:8px 12px;border:2.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+input[type=search]{flex:1 1 220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{min-height:36px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-size:14px}
+.chip.on{background:var(--yel);color:#111216;border-color:#111216}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:clamp(14px,2vw,26px)}
+.card{text-decoration:none;display:block}
+.cov{position:relative;aspect-ratio:2/3;border:2.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);box-shadow:4px 4px 0 var(--line);transition:transform .15s}
+.card:hover .cov{transform:translate(-2px,-3px) rotate(-1deg)}
+@media(prefers-reduced-motion:reduce){.card:hover .cov{transform:none}}
+.cov img{width:100%;height:100%;object-fit:cover}
+.cov .ph{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;color:#fff;background:var(--blue) radial-gradient(circle,rgba(255,255,255,.18) 1.5px,transparent 2px) 0 0/12px 12px}
+.tag{position:absolute;top:8px;left:8px;padding:3px 9px;border:2px solid #111216;border-radius:6px;font-size:13px;font-weight:700;background:var(--yel);color:#111216}
+.tag.m{background:var(--red);color:#fff}
+.card h3{font-size:15px;font-weight:600;margin-top:12px;line-height:1.25}
+.card small{color:var(--mute);font-size:13px}
+.empty{border:2.5px dashed var(--line);border-radius:14px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.empty h3{font-size:24px;margin-bottom:8px}
+.empty p{margin:0 0 18px;color:var(--mute);max-width:52ch}
+@media(max-width:600px){.empty{grid-template-columns:1fr}}
+.note{padding:12px 16px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-size:15px;margin-bottom:18px}
+
+/* series */
+.ser{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.ser .cov{max-width:280px}
+.ser h1{font-size:clamp(30px,4.4vw,48px);margin:10px 0 8px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.meta span{padding:4px 10px;border:2px solid var(--line);border-radius:999px;font-size:14px}
+.desc{max-width:65ch;white-space:pre-wrap}
+.chs{margin-top:28px;border:2.5px solid var(--line);border-radius:12px;overflow:hidden}
+.chs a,.chs div.row{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;border-top:2px solid var(--line)}
+.chs > :first-child{border-top:0}
+.chs a:hover{background:var(--card)}
+.chs .n{font-family:Unbounded,sans-serif;font-weight:800;min-width:64px}
+.chs .t{flex:1}
+.chs small{color:var(--mute)}
+.chs .seen{color:var(--blue);font-weight:700;font-size:13px}
+:root[data-theme=dark] .chs .seen{color:var(--yel)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chs .seen{color:var(--yel)}}
+.row-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:640px){.ser{grid-template-columns:1fr}.ser .cov{max-width:200px}}
+
+/* reader */
+.reader{background:#0c0d10;color:#eee;min-height:100vh}
+.rbar{position:sticky;top:0;z-index:15;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px max(2vw,12px);background:rgba(12,13,16,.94);border-bottom:1px solid #2a2b33}
+.rbar .ttl{flex:1 1 180px;font-weight:500;line-height:1.25}
+.rbar .ttl small{display:block;color:#9a9caa}
+.rbar button,.rbar select,.rbar a{min-height:40px;padding:0 12px;border:1.5px solid #3a3c48;border-radius:8px;background:#1a1b21;color:#eee;text-decoration:none;display:inline-flex;align-items:center}
+.rbar button.on{background:var(--yel);color:#111;border-color:var(--yel)}
+.vert{max-width:860px;margin:0 auto;display:flex;flex-direction:column}
+.vert img{width:100%;height:auto;background:#1a1b21;min-height:200px}
+.vert img.ok{min-height:0}
+.single{position:relative;display:grid;place-items:center;height:calc(100vh - 58px);height:calc(100dvh - 58px);padding:10px;user-select:none}
+.single img{max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);max-width:100%;object-fit:contain}
+.single .hz{position:absolute;top:0;bottom:0;width:40%;border:0;background:transparent;cursor:pointer}
+.single .hz.l{left:0}.single .hz.r{right:0}
+.pgnum{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.7);font-size:14px}
+.rend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:40px 16px 70px}
+.rend .btn{background:#1a1b21;color:#eee;border-color:#3a3c48;box-shadow:none}
+.rend .btn.y{background:var(--yel);color:#111}
+
+/* upload */
+.up{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.panel{border:2.5px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,28px);background:var(--paper);box-shadow:5px 5px 0 var(--line)}
+.panel h2{font-size:22px;margin-bottom:6px}
+.panel > p{color:var(--mute);margin:0 0 18px;font-size:15px}
+label.f{display:block;margin-bottom:14px;font-weight:500;font-size:15px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:6px}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;min-height:120px;padding:18px;border:2.5px dashed var(--line);border-radius:12px;background:var(--card);cursor:pointer;margin:6px 0 14px}
+.drop.hot{background:var(--yel);color:#111216}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop small{color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;margin-bottom:14px}
+.thumbs figure{margin:0;position:relative;border:2px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:2/3;background:var(--card)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs figcaption{position:absolute;left:0;bottom:0;padding:1px 6px;background:var(--ink);color:var(--bg);font-size:12px}
+.thumbs button{position:absolute;top:2px;right:2px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:16px;line-height:1}
+.covprev{width:90px;aspect-ratio:2/3;border:2px solid var(--line);border-radius:6px;object-fit:cover;margin-bottom:12px}
+.prog{height:14px;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;width:0;background:var(--blue)}
+.msg{font-size:15px;min-height:1.5em}
+.msg.err{color:var(--red)}
+@media(max-width:820px){.up{grid-template-columns:1fr}}
+
+/* dialog */
+dialog{border:2.5px solid var(--line);border-radius:14px;padding:24px;background:var(--paper);color:var(--ink);max-width:min(420px,92vw);box-shadow:6px 6px 0 var(--line)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h3{font-size:20px;margin-bottom:10px}
+dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+
+footer{background:var(--yel);color:#111216;border-top:2.5px solid #111216}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer b{font-family:Unbounded,sans-serif;font-size:20px}
+footer p{margin:4px 0 0;font-size:15px}
+footer nav{all:unset;display:flex;gap:16px;flex-wrap:wrap}
+footer nav a{font-weight:700}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<nav id="top"><div class="wrap">
+  <a class="logo" href="#library"><i>Х</i>Хуудас</a>
+  <div class="links">
+    <a href="#library" data-v="library">Сан</a>
+    <a href="#comics" data-v="comics">Комик</a>
+    <a href="#manga" data-v="manga">Манга</a>
+    <a href="#upload" data-v="upload" id="navUp">Байршуулах</a>
+  </div>
+</div></nav>
+
+<main id="main">
+<!-- HOME -->
+<section id="vHome">
+  <header class="hero band"><div class="wrap">
+    <div>
+      <h1>Комик, мангаа нэг дор байршуул</h1>
+      <p>Цуврал үүсгэж, бүлэг бүрийн хуудсыг зураг болгон оруул. Уншигчид шууд дэлгэцээрээ босоо гүйлгэж, эсвэл мангаг баруунаас зүүн тийш хуудас хуудсаар уншина.</p>
+      <div class="acts">
+        <a class="btn y" href="#upload" id="heroUp">Цуврал байршуулах</a>
+        <a class="btn ghost" href="#lib" style="background:transparent;color:#fff;border-color:#fff">Сан үзэх</a>
+      </div>
+      <div class="stat">
+        <div><b id="stS">0</b><span>цуврал</span></div>
+        <div><b id="stC">0</b><span>бүлэг</span></div>
+        <div><b id="stP">0</b><span>хуудас</span></div>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 560 440" role="img">
+        <defs>
+          <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#111216" opacity=".22"/></pattern>
+          <pattern id="dotsW" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="#fff" opacity=".35"/></pattern>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe36e"/><stop offset="1" stop-color="#ffb43f"/></linearGradient>
+          <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2fa8"/><stop offset="1" stop-color="#3d5af0"/></linearGradient>
+          <clipPath id="p1"><rect x="0" y="0" width="300" height="190" rx="4"/></clipPath>
+          <clipPath id="p2"><rect x="0" y="0" width="150" height="190" rx="4"/></clipPath>
+          <clipPath id="p3"><rect x="0" y="0" width="466" height="160" rx="4"/></clipPath>
+        </defs>
+        <!-- back page (manga, tilted) -->
+        <g transform="translate(300 20) rotate(8)">
+          <rect x="0" y="0" width="230" height="330" rx="6" fill="#111216" transform="translate(8 8)"/>
+          <rect x="0" y="0" width="230" height="330" rx="6" fill="#fff" stroke="#111216" stroke-width="4"/>
+          <rect x="14" y="14" width="202" height="120" fill="url(#night)" stroke="#111216" stroke-width="3"/>
+          <g stroke="#fff" stroke-width="2" opacity=".6">
+            <line x1="115" y1="74" x2="14" y2="20"/><line x1="115" y1="74" x2="14" y2="74"/><line x1="115" y1="74" x2="14" y2="128"/>
+            <line x1="115" y1="74" x2="216" y2="20"/><line x1="115" y1="74" x2="216" y2="74"/><line x1="115" y1="74" x2="216" y2="128"/>
+            <line x1="115" y1="74" x2="80" y2="14"/><line x1="115" y1="74" x2="150" y2="14"/><line x1="115" y1="74" x2="80" y2="134"/><line x1="115" y1="74" x2="150" y2="134"/>
+          </g>
+          <circle cx="115" cy="74" r="22" fill="#ffd23f" stroke="#111216" stroke-width="3"/>
+          <rect x="14" y="146" width="96" height="170" fill="url(#dots)" stroke="#111216" stroke-width="3"/>
+          <rect x="120" y="146" width="96" height="170" fill="#fff" stroke="#111216" stroke-width="3"/>
+          <path d="M136 300 q32 -70 64 0z" fill="#111216"/>
+          <circle cx="168" cy="216" r="26" fill="#111216"/>
+          <text x="210" y="178" font-family="Unbounded,sans-serif" font-weight="800" font-size="13" fill="#ef3b2d" text-anchor="end" writing-mode="tb">ドン</text>
+          <text x="36" y="250" font-family="Unbounded,sans-serif" font-weight="800" font-size="30" fill="#ef3b2d" transform="rotate(-12 60 240)">!!</text>
+        </g>
+        <!-- front page (comic) -->
+        <g transform="translate(30 70) rotate(-4)">
+          <rect x="0" y="0" width="310" height="350" rx="6" fill="#111216" transform="translate(9 9)"/>
+          <rect x="0" y="0" width="310" height="350" rx="6" fill="#fff" stroke="#111216" stroke-width="4"/>
+          <!-- panel 1 -->
+          <g transform="translate(14 14)">
+            <g clip-path="url(#p1)">
+              <rect width="300" height="190" fill="url(#sky)"/>
+              <rect width="300" height="190" fill="url(#dots)" opacity=".7"/>
+              <circle cx="232" cy="48" r="26" fill="#fff6c9"/>
+              <path d="M0 150 L60 92 L104 128 L160 70 L226 136 L282 98 L300 112 L300 190 L0 190Z" fill="#2340d8"/>
+              <path d="M0 150 L60 92 L104 128 L160 70 L226 136 L282 98 L300 112 L300 190 L0 190Z" fill="url(#dotsW)"/>
+              <path d="M160 70 L226 136 L190 136Z" fill="#1a2fa8"/>
+              <path d="M0 176 Q150 150 300 176 L300 190 L0 190Z" fill="#111216"/>
+              <!-- hero figure -->
+              <g transform="translate(96 66)">
+                <path d="M28 120 Q30 70 48 58 Q66 70 68 120Z" fill="#ef3b2d" stroke="#111216" stroke-width="3"/>
+                <path d="M50 64 L20 120 L40 112Z" fill="#b8261b"/>
+                <circle cx="48" cy="44" r="18" fill="#ffe2c4" stroke="#111216" stroke-width="3"/>
+                <path d="M30 40 Q34 18 52 22 Q68 22 68 44 L62 32 L54 38 L48 28 L40 38Z" fill="#111216"/>
+                <path d="M32 66 L4 46" stroke="#111216" stroke-width="7" stroke-linecap="round"/>
+                <path d="M32 66 L4 46" stroke="#ffe2c4" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <rect width="300" height="190" rx="4" fill="none" stroke="#111216" stroke-width="3"/>
+            <!-- bubble -->
+            <g transform="translate(14 12)">
+              <path d="M0 22 Q0 0 50 0 Q100 0 100 22 Q100 44 54 44 L36 60 L40 44 Q0 44 0 22Z" fill="#fff" stroke="#111216" stroke-width="3"/>
+              <text x="50" y="28" font-family="Unbounded,sans-serif" font-weight="800" font-size="15" fill="#111216" text-anchor="middle">Явъя!</text>
+            </g>
+          </g>
+          <!-- panel 2 & 3 -->
+          <g transform="translate(14 216)">
+            <rect width="134" height="120" rx="4" fill="#fff" stroke="#111216" stroke-width="3"/>
+            <rect width="134" height="120" rx="4" fill="url(#dots)"/>
+            <g stroke="#111216" stroke-width="2"><line x1="10" y1="30" x2="60" y2="30"/><line x1="18" y1="48" x2="74" y2="48"/><line x1="8" y1="66" x2="50" y2="66"/></g>
+            <circle cx="96" cy="64" r="26" fill="#ffd23f" stroke="#111216" stroke-width="3"/>
+            <circle cx="88" cy="60" r="3" fill="#111216"/><circle cx="104" cy="60" r="3" fill="#111216"/>
+            <path d="M86 74 Q96 82 106 74" fill="none" stroke="#111216" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(160 216)">
+            <rect width="136" height="120" rx="4" fill="#ef3b2d" stroke="#111216" stroke-width="3"/>
+            <path d="M68 14 L80 46 L114 40 L90 64 L112 94 L78 84 L68 112 L58 84 L24 94 L46 64 L22 40 L56 46Z" fill="#ffd23f" stroke="#111216" stroke-width="3"/>
+            <text x="68" y="72" font-family="Unbounded,sans-serif" font-weight="800" font-size="20" fill="#111216" text-anchor="middle">БАМ</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div></header>
+
+  <section class="band" id="lib"><div class="wrap">
+    <div class="libhead">
+      <h2 id="libTitle">Сан</h2>
+      <a class="btn b" href="#upload" id="libUp">Шинэ цуврал</a>
+    </div>
+    <div id="status" class="note hide"></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Төрөл">
+        <button id="tAll" class="on" data-t="all">Бүгд</button>
+        <button id="tCom" data-t="comic">Комик</button>
+        <button id="tMan" data-t="manga">Манга</button>
+      </div>
+      <input type="search" id="q" placeholder="Нэр, зохиогчоор хайх" aria-label="Хайх">
+      <select id="sort" aria-label="Эрэмбэлэх">
+        <option value="new">Шинэчлэгдсэн</option>
+        <option value="az">Нэрээр А–Я</option>
+        <option value="ch">Бүлэг олонтой</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty hide" id="empty">
+      <svg width="120" height="160" viewBox="0 0 120 160" aria-hidden="true"><rect x="8" y="8" width="104" height="144" rx="6" fill="#111216"/><rect x="2" y="2" width="104" height="144" rx="6" fill="#fff" stroke="#111216" stroke-width="3"/><rect x="12" y="12" width="84" height="56" fill="#2340d8" stroke="#111216" stroke-width="2.5"/><rect x="12" y="76" width="38" height="60" fill="#ffd23f" stroke="#111216" stroke-width="2.5"/><rect x="58" y="76" width="38" height="60" fill="#fff" stroke="#111216" stroke-width="2.5"/><text x="54" y="48" font-family="Unbounded,sans-serif" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">?</text></svg>
+      <div>
+        <h3 id="emptyH">Сан одоохондоо хоосон байна</h3>
+        <p id="emptyP">Эхний цувралаа үүсгээд хавтас, бүлгийн хуудсуудаа зураг хэлбэрээр оруулаарай. JPG, PNG, WebP, GIF зураг тохирно.</p>
+        <a class="btn y" href="#upload" id="emptyUp">Эхний цувралаа нэмэх</a>
+      </div>
+    </div>
+  </div></section>
+</section>
+
+<!-- SERIES -->
+<section id="vSeries" class="band hide"><div class="wrap" id="serBox"></div></section>
+
+<!-- READER -->
+<section id="vRead" class="reader hide">
+  <div class="rbar">
+    <a href="#library" id="rBack" aria-label="Буцах">←</a>
+    <div class="ttl" id="rTitle"></div>
+    <select id="rCh" aria-label="Бүлэг сонгох"></select>
+    <button id="mVert">Босоо</button>
+    <button id="mPage">Хуудас</button>
+    <button id="mDir" title="Унших чиглэл">Зүүн→Баруун</button>
+    <button id="rFull" aria-label="Бүтэн дэлгэц">⛶</button>
+  </div>
+  <div id="rBody"></div>
+</section>
+
+<!-- UPLOAD -->
+<section id="vUp" class="band hide"><div class="wrap">
+  <div class="libhead"><h2 id="upTitle">Байршуулах</h2></div>
+  <div id="upNote" class="note hide"></div>
+  <div class="up" id="upForms">
+    <form class="panel" id="fSer" autocomplete="off">
+      <h2 id="fSerH">1. Цуврал үүсгэх</h2>
+      <p>Комик эсвэл мангагийн ерөнхий мэдээлэл ба хавтас.</p>
+      <label class="f">Нэр<input type="text" id="sTitle" required maxlength="120" placeholder="Жишээ нь: Талын салхи"></label>
+      <div class="two">
+        <label class="f">Төрөл<select id="sType"><option value="comic">Комик</option><option value="manga">Манга</option></select></label>
+        <label class="f">Унших чиглэл<select id="sDir"><option value="ltr">Зүүнээс баруун</option><option value="rtl">Баруунаас зүүн</option></select></label>
+      </div>
+      <label class="f">Зохиогч<input type="text" id="sAuthor" maxlength="80"></label>
+      <label class="f">Төрөл зүйл (таслалаар)<input type="text" id="sGenres" maxlength="160" placeholder="Адал явдал, Уран зөгнөл"></label>
+      <label class="f">Тайлбар<textarea id="sDesc" maxlength="2000"></textarea></label>
+      <div class="f" style="font-weight:500;font-size:15px">Хавтас зураг</div>
+      <img id="covPrev" class="covprev hide" alt="">
+      <label class="drop" id="covDrop"><input type="file" id="sCover" accept="image/*"><b>Хавтас сонгох</b><small>эсвэл энд чирж оруулна</small></label>
+      <div class="msg" id="sMsg"></div>
+      <div class="row-acts"><button class="btn b" type="submit" id="sSave">Цуврал хадгалах</button><a class="btn ghost hide" id="sCancel" href="#library">Болих</a></div>
+    </form>
+
+    <form class="panel" id="fCh" autocomplete="off">
+      <h2>2. Бүлэг нэмэх</h2>
+      <p>Хуудсуудыг файлын нэрээр нь дараалуулна (01.jpg, 02.jpg…).</p>
+      <label class="f">Цуврал<select id="cSer"></select></label>
+      <div class="two">
+        <label class="f">Бүлгийн дугаар<input type="number" id="cNum" min="0" step="0.1" value="1"></label>
+        <label class="f">Гарчиг<input type="text" id="cTitle" maxlength="120" placeholder="Заавал биш"></label>
+      </div>
+      <label class="drop" id="pgDrop"><input type="file" id="cPages" accept="image/*" multiple><b>Хуудсуудыг сонгох</b><small>олон зураг зэрэг сонгож, чирж болно</small></label>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="prog hide" id="prog"><i id="progI"></i></div>
+      <div class="msg" id="cMsg"></div>
+      <button class="btn y" type="submit" id="cSave">Бүлэг байршуулах</button>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b>Хуудас</b><p>Комик ба мангаг байршуулж, уншдаг сан.</p></div>
+  <nav><a href="#library">Сан</a><a href="#comics">Комик</a><a href="#manga">Манга</a><a href="#upload">Байршуулах</a></nav>
+</div></footer>
+
+<dialog id="dlg"><h3 id="dlgH"></h3><p id="dlgP"></p><div class="acts"><button class="btn ghost" id="dlgNo">Болих</button><button class="btn del" id="dlgYes">Устгах</button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blob=id=>'/_blob/'+encodeURIComponent(id);
+const okId=s=>typeof s==='string'&&/^[A-Za-z0-9_\-.~:@+]{1,200}$/.test(s);
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const nat=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('hx.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('hx.'+k,JSON.stringify(v))}catch{}}};
+
+let db=null,assets=null,canEdit=false,loaded=false;
+let series=new Map(),chapters=new Map();
+let filt={type:'all',q:'',genre:'',sort:'new'};
+let rd={mode:store.get('mode','vert'),page:0,ch:null};
+let pend=[],covFile=null,editId=null;
+
+/* ---------- helpers ---------- */
+const S=()=>[...series.values()];
+const chOf=sid=>[...chapters.values()].filter(c=>c.seriesId===sid).sort((a,b)=>(a.num??0)-(b.num??0));
+const typeName=t=>t==='manga'?'Манга':'Комик';
+const numTxt=n=>Number.isFinite(+n)?String(+n):'';
+const read=store.get('read',{});
+function status(t){const e=$('status');e.textContent=t||'';e.classList.toggle('hide',!t)}
+
+/* ---------- library ---------- */
+function renderStats(){
+  let p=0;for(const c of chapters.values())p+=(c.pages||[]).length;
+  $('stS').textContent=series.size;$('stC').textContent=chapters.size;$('stP').textContent=p;
+}
+function renderChips(){
+  const g=new Map();
+  for(const s of S())for(const x of s.genres||[]){const k=String(x).trim();if(k)g.set(k,(g.get(k)||0)+1)}
+  const list=[...g.keys()].sort(nat.compare);
+  $('chips').innerHTML=list.length?['<button class="chip'+(filt.genre?'':' on')+'" data-g="">Бүх төрөл зүйл</button>',...list.map(k=>`<button class="chip${filt.genre===k?' on':''}" data-g="${esc(k)}">${esc(k)}</button>`)].join(''):'';
+}
+function cardHTML(s){
+  const n=chOf(s.id).length;
+  const cov=okId(s.coverId)?`<img src="${blob(s.coverId)}" alt="" loading="lazy">`:`<div class="ph">${esc(s.title)}</div>`;
+  return `<a class="card" href="#s-${esc(s.id)}"><div class="cov">${cov}<span class="tag${s.type==='manga'?' m':''}">${typeName(s.type)}</span></div><h3>${esc(s.title)}</h3><small>${n} бүлэг${s.author?' · '+esc(s.author):''}</small></a>`;
+}
+function renderGrid(){
+  const q=filt.q.toLowerCase();
+  let list=S().filter(s=>(filt.type==='all'||s.type===filt.type)&&(!filt.genre||(s.genres||[]).includes(filt.genre))&&(!q||(s.title+' '+(s.author||'')).toLowerCase().includes(q)));
+  if(filt.sort==='az')list.sort((a,b)=>nat.compare(a.title,b.title));
+  else if(filt.sort==='ch')list.sort((a,b)=>chOf(b.id).length-chOf(a.id).length);
+  else list.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  $('grid').innerHTML=list.map(cardHTML).join('');
+  const none=!list.length&&loaded;
+  $('empty').classList.toggle('hide',!none);
+  if(none){
+    const any=series.size>0;
+    $('emptyH').textContent=any?'Тохирох цуврал олдсонгүй':(canEdit?'Сан одоохондоо хоосон байна':'Одоогоор цуврал нэмэгдээгүй байна');
+    $('emptyP').textContent=any?'Хайлт эсвэл шүүлтүүрээ өөрчлөөд дахин үзнэ үү.':(canEdit?'Эхний цувралаа үүсгээд хавтас, бүлгийн хуудсуудаа зураг хэлбэрээр оруулаарай. JPG, PNG, WebP, GIF зураг тохирно.':'Шинэ комик, манга нэмэгдэхээр энд харагдана.');
+    $('emptyUp').classList.toggle('hide',any||!canEdit);
+  }
+  $('libTitle').textContent=filt.type==='comic'?'Комик':filt.type==='manga'?'Манга':'Сан';
+}
+function setType(t){filt.type=t;for(const b of document.querySelectorAll('.seg button'))b.classList.toggle('on',b.dataset.t===t);renderGrid()}
+
+/* ---------- series page ---------- */
+function renderSeries(id){
+  const s=series.get(id),box=$('serBox');
+  if(!s){box.innerHTML=loaded?'<p>Цуврал олдсонгүй. <a href="#library">Сан руу буцах</a></p>':'<p>Ачаалж байна…</p>';return}
+  const chs=chOf(id),seen=read[id]||{};
+  const cov=okId(s.coverId)?`<img src="${blob(s.coverId)}" alt="">`:`<div class="ph">${esc(s.title)}</div>`;
+  const first=chs[0],last=chs.find(c=>c.id===seen.last);
+  box.innerHTML=`<div class="ser">
+    <div class="cov">${cov}<span class="tag${s.type==='manga'?' m':''}">${typeName(s.type)}</span></div>
+    <div>
+      <a href="#library">← Сан</a>
+      <h1>${esc(s.title)}</h1>
+      ${s.author?`<div>Зохиогч: <b>${esc(s.author)}</b></div>`:''}
+      <div class="meta"><span>${chs.length} бүлэг</span><span>${s.dir==='rtl'?'Баруунаас зүүн':'Зүүнээс баруун'}</span>${(s.genres||[]).map(g=>`<span>${esc(g)}</span>`).join('')}</div>
+      ${s.desc?`<p class="desc">${esc(s.desc)}</p>`:''}
+      <div class="row-acts">
+        ${first?`<a class="btn y" href="#r-${esc((last||first).id)}">${last?'Үргэлжлүүлэх: бүлэг '+esc(numTxt(last.num)):'Эхнээс нь унших'}</a>`:''}
+        ${canEdit?`<a class="btn" href="#upload" data-add="${esc(id)}">+ Бүлэг нэмэх</a><a class="btn ghost" href="#edit-${esc(id)}">Засах</a><button class="btn del" data-delser="${esc(id)}">Устгах</button>`:''}
+      </div>
+      <div class="chs">${chs.length?chs.slice().reverse().map(c=>`
+        <a href="#r-${esc(c.id)}"><span class="n">#${esc(numTxt(c.num))}</span><span class="t">${esc(c.title||'Бүлэг '+numTxt(c.num))}<br><small>${(c.pages||[]).length} хуудас</small></span>${seen[c.id]?'<span class="seen">Уншсан</span>':''}</a>`).join(''):'<div class="row">Бүлэг одоохондоо алга.</div>'}</div>
+      ${canEdit&&chs.length?`<details style="margin-top:16px"><summary>Бүлэг устгах</summary><div class="chs">${chs.map(c=>`<div class="row"><span class="n">#${esc(numTxt(c.num))}</span><span class="t">${esc(c.title||'')}</span><button class="btn del" data-delch="${esc(c.id)}">Устгах</button></div>`).join('')}</div></details>`:''}
+    </div></div>`;
+}
+
+/* ---------- reader ---------- */
+function renderReader(cid){
+  const c=chapters.get(cid);
+  if(!c){$('rTitle').textContent=loaded?'Бүлэг олдсонгүй':'Ачаалж байна…';$('rBody').innerHTML='';return}
+  const s=series.get(c.seriesId)||{title:'',dir:'ltr'};
+  if(rd.ch!==cid){rd.ch=cid;rd.page=0}
+  const rtl=s.dir==='rtl';
+  $('rBack').href='#s-'+c.seriesId;
+  $('rTitle').innerHTML=`${esc(s.title)}<small>Бүлэг ${esc(numTxt(c.num))}${c.title?' · '+esc(c.title):''}</small>`;
+  const chs=chOf(c.seriesId);
+  $('rCh').innerHTML=chs.map(x=>`<option value="${esc(x.id)}"${x.id===cid?' selected':''}>Бүлэг ${esc(numTxt(x.num))}</option>`).join('');
+  $('mVert').classList.toggle('on',rd.mode==='vert');$('mPage').classList.toggle('on',rd.mode==='page');
+  $('mDir').textContent=rtl?'Баруун→Зүүн':'Зүүн→Баруун';$('mDir').classList.toggle('hide',rd.mode!=='page');
+  const pages=(c.pages||[]).filter(okId),i=chs.findIndex(x=>x.id===cid),prev=chs[i-1],next=chs[i+1];
+  const end=`<div class="rend">${prev?`<a class="btn" href="#r-${esc(prev.id)}">← Өмнөх бүлэг</a>`:''}<a class="btn" href="#s-${esc(c.seriesId)}">Бүлгийн жагсаалт</a>${next?`<a class="btn y" href="#r-${esc(next.id)}">Дараагийн бүлэг →</a>`:''}</div>`;
+  if(!pages.length){$('rBody').innerHTML='<p style="padding:40px;text-align:center">Энэ бүлэгт хуудас алга.</p>'+end;return}
+  if(rd.mode==='vert'){
+    $('rBody').innerHTML=`<div class="vert">${pages.map((p,k)=>`<img src="${blob(p)}" alt="Хуудас ${k+1}" loading="${k<3?'eager':'lazy'}" onload="this.classList.add('ok')">`).join('')}</div>`+end;
+  }else{
+    rd.page=Math.max(0,Math.min(rd.page,pages.length));
+    if(rd.page===pages.length){$('rBody').innerHTML=`<div class="single"><div style="text-align:center"><h2 style="font-size:28px;margin-bottom:8px">Бүлэг дууслаа</h2></div><button class="hz ${rtl?'r':'l'}" data-go="-1" aria-label="Өмнөх хуудас"></button></div>`+end;return}
+    $('rBody').innerHTML=`<div class="single"><img src="${blob(pages[rd.page])}" alt="Хуудас ${rd.page+1}"><button class="hz l" data-go="${rtl?1:-1}" aria-label="${rtl?'Дараах':'Өмнөх'} хуудас"></button><button class="hz r" data-go="${rtl?-1:1}" aria-label="${rtl?'Өмнөх':'Дараах'} хуудас"></button><span class="pgnum">${rd.page+1} / ${pages.length}</span></div>`;
+    const nx=pages[rd.page+1];if(nx){const im=new Image();im.src=blob(nx)}
+  }
+  markRead(c);
+}
+function markRead(c){read[c.seriesId]=read[c.seriesId]||{};if(read[c.seriesId][c.id]&&read[c.seriesId].last===c.id)return;read[c.seriesId][c.id]=1;read[c.seriesId].last=c.id;store.set('read',read)}
+function go(d){const c=chapters.get(rd.ch);if(!c)return;const n=(c.pages||[]).length;const p=rd.page+d;if(p<0){const chs=chOf(c.seriesId),i=chs.findIndex(x=>x.id===c.id);if(chs[i-1])location.hash='r-'+chs[i-1].id;return}rd.page=Math.min(p,n);renderReader(rd.ch);scrollTo(0,0)}
+
+/* ---------- upload ---------- */
+function fillSerSelect(pick){
+  const cur=pick||$('cSer').value;
+  const list=S().sort((a,b)=>nat.compare(a.title,b.title));
+  $('cSer').innerHTML=list.length?list.map(s=>`<option value="${esc(s.id)}">${esc(s.title)} (${typeName(s.type)})</option>`).join(''):'<option value="">Эхлээд цуврал үүсгэнэ үү</option>';
+  if(cur&&series.has(cur))$('cSer').value=cur;
+  suggestNum();
+}
+function suggestNum(){const chs=chOf($('cSer').value);$('cNum').value=chs.length?Math.floor(+chs[chs.length-1].num||0)+1:1}
+function renderThumbs(){
+  $('thumbs').innerHTML=pend.map((f,k)=>`<figure><img src="${f.url}" alt=""><figcaption>${k+1}</figcaption><button type="button" data-rm="${k}" aria-label="Хасах">×</button></figure>`).join('');
+}
+function addPages(files){
+  const imgs=[...files].filter(f=>f.type.startsWith('image/'));
+  for(const f of imgs)pend.push({file:f,url:URL.createObjectURL(f)});
+  pend.sort((a,b)=>nat.compare(a.file.name,b.file.name));
+  renderThumbs();
+  $('cMsg').textContent=pend.length?pend.length+' хуудас бэлэн':'';$('cMsg').className='msg';
+}
+function setCover(f){if(!f||!f.type.startsWith('image/'))return;covFile=f;const p=$('covPrev');p.src=URL.createObjectURL(f);p.classList.remove('hide')}
+function dropZone(el,fn){
+  el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('hot')});
+  el.addEventListener('dragleave',()=>el.classList.remove('hot'));
+  el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('hot');fn(e.dataTransfer.files)});
+}
+function upMsg(id,t,err){$(id).textContent=t;$(id).className='msg'+(err?' err':'')}
+function errTxt(e){
+  if(e?.code==='quota_exceeded')return 'Хадгалах зай дүүрсэн байна: '+(e.message||'');
+  if(e?.code==='invalid_argument')return 'Танд хадгалах эрх алга эсвэл өгөгдөл буруу байна.';
+  if(e?.code==='unsupported_type')return e.message;
+  return 'Алдаа гарлаа'+(e?.message?': '+e.message:'')+'. Дахин оролдоно уу.';
+}
+function openEdit(id){
+  editId=id&&series.has(id)?id:null;
+  const s=editId?series.get(editId):null;
+  $('fSerH').textContent=s?'Цуврал засах':'1. Цуврал үүсгэх';
+  $('sSave').textContent=s?'Өөрчлөлт хадгалах':'Цуврал хадгалах';
+  $('sCancel').classList.toggle('hide',!s);$('sCancel').href=s?'#s-'+s.id:'#library';
+  $('fCh').classList.toggle('hide',!!s);
+  $('upTitle').textContent=s?'Засах':'Байршуулах';
+  if(s){
+    $('sTitle').value=s.title||'';$('sType').value=s.type||'comic';$('sDir').value=s.dir||'ltr';$('sAuthor').value=s.author||'';$('sGenres').value=(s.genres||[]).join(', ');$('sDesc').value=s.desc||'';
+    covFile=null;const p=$('covPrev');if(okId(s.coverId)){p.src=blob(s.coverId);p.classList.remove('hide')}else p.classList.add('hide');
+  }
+}
+function resetSer(){$('fSer').reset();covFile=null;$('covPrev').classList.add('hide');editId=null}
+
+/* ---------- confirm dialog ---------- */
+let dlgFn=null;
+function ask(h,p,fn){$('dlgH').textContent=h;$('dlgP').textContent=p;dlgFn=fn;try{$('dlg').showModal()}catch{if(fn)fn()}}
+
+/* ---------- routing ---------- */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const show=v=>{for(const k of['vHome','vSeries','vRead','vUp'])$(k).classList.toggle('hide',k!==v);document.querySelector('footer').classList.toggle('hide',v==='vRead');$('top').classList.toggle('hide',v==='vRead')};
+  for(const a of document.querySelectorAll('nav .links a'))a.classList.toggle('on',a.dataset.v===(h||'library'));
+  if(h.startsWith('s-')){show('vSeries');renderSeries(h.slice(2));scrollTo(0,0);return}
+  if(h.startsWith('r-')){show('vRead');renderReader(h.slice(2));scrollTo(0,0);return}
+  if(h==='upload'||h.startsWith('edit-')){
+    show('vUp');
+    const no=!canEdit;
+    $('upNote').textContent=no?(assets===null&&loaded?'Байршуулах эрх зөвхөн засварлагч (Editor) болон эзэмшигчид байна. Та сангаас комик уншиж болно.':'Ачаалж байна…'):'';
+    $('upNote').classList.toggle('hide',!no);$('upForms').classList.toggle('hide',no);
+    openEdit(h.startsWith('edit-')?h.slice(5):null);fillSerSelect();scrollTo(0,0);return}
+  show('vHome');
+  if(h==='comics')setType('comic');else if(h==='manga')setType('manga');else if(h==='library')setType('all');
+  if(h==='comics'||h==='manga')$('lib').scrollIntoView();
+}
+function refresh(){
+  renderStats();renderChips();renderGrid();
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('s-')&&!$('vSeries').classList.contains('hide'))renderSeries(h.slice(2));
+  if(h.startsWith('r-')&&!$('vRead').classList.contains('hide')&&(!rd.ch||rd.ch===h.slice(2)))renderReader(h.slice(2));
+  if(!$('vUp').classList.contains('hide'))fillSerSelect();
+}
+function gateUI(){
+  for(const id of['navUp','heroUp','libUp'])$(id).classList.toggle('hide',!canEdit);
+}
+
+/* ---------- events ---------- */
+addEventListener('hashchange',route);
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setType(b.dataset.t)});
+$('q').addEventListener('input',e=>{filt.q=e.target.value;renderGrid()});
+$('sort').addEventListener('change',e=>{filt.sort=e.target.value;renderGrid()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt.genre=b.dataset.g;renderChips();renderGrid()});
+$('sCover').addEventListener('change',e=>setCover(e.target.files[0]));
+$('cPages').addEventListener('change',e=>{addPages(e.target.files);e.target.value=''});
+dropZone($('covDrop'),f=>setCover(f[0]));
+dropZone($('pgDrop'),addPages);
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const [x]=pend.splice(+b.dataset.rm,1);URL.revokeObjectURL(x.url);renderThumbs();upMsg('cMsg',pend.length?pend.length+' хуудас бэлэн':'')});
+$('cSer').addEventListener('change',suggestNum);
+
+$('fSer').addEventListener('submit',async e=>{
+  e.preventDefault();if(!db)return;
+  const title=$('sTitle').value.trim();if(!title){upMsg('sMsg','Нэрээ оруулна уу.',1);return}
+  $('sSave').disabled=true;
+  try{
+    const old=editId?series.get(editId):null;
+    let coverId=old?.coverId||null;
+    if(covFile){if(!assets)throw{message:'Зураг байршуулах эрх алга'};upMsg('sMsg','Хавтас байршуулж байна…');const r=await assets.upload(covFile);coverId=r.id}
+    const id=old?old.id:rid();
+    const body={title,type:$('sType').value,dir:$('sDir').value,author:$('sAuthor').value.trim(),genres:$('sGenres').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),desc:$('sDesc').value.trim(),coverId,createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
+    await db.doc('series/'+id).set(body);
+    series.set(id,{id,...body});
+    upMsg('sMsg',old?'Хадгаллаа.':'«'+title+'» цуврал үүслээ. Одоо бүлгээ нэмнэ үү.');
+    if(old){location.hash='s-'+id}else{resetSer();fillSerSelect(id);refresh();$('fCh').scrollIntoView({behavior:'smooth'})}
+  }catch(err){upMsg('sMsg',errTxt(err),1)}
+  $('sSave').disabled=false;
+});
+
+$('fCh').addEventListener('submit',async e=>{
+  e.preventDefault();if(!db||!assets)return;
+  const sid=$('cSer').value;if(!series.has(sid)){upMsg('cMsg','Эхлээд цуврал сонгоно уу.',1);return}
+  if(!pend.length){upMsg('cMsg','Хуудсын зураг сонгоно уу.',1);return}
+  $('cSave').disabled=true;$('prog').classList.remove('hide');
+  const ids=[];
+  try{
+    for(let k=0;k<pend.length;k++){
+      upMsg('cMsg',`Хуудас ${k+1} / ${pend.length} байршуулж байна…`);
+      const r=await assets.upload(pend[k].file);ids.push(r.id);
+      $('progI').style.width=((k+1)/pend.length*100)+'%';
+    }
+    const id=rid(),num=parseFloat($('cNum').value)||0;
+    const body={seriesId:sid,num,title:$('cTitle').value.trim(),pages:ids,createdAt:Date.now()};
+    await db.doc('chapters/'+id).set(body);
+    chapters.set(id,{id,...body});
+    const s=series.get(sid);
+    try{await db.doc('series/'+sid).update({updatedAt:Date.now()})}catch{}
+    for(const p of pend)URL.revokeObjectURL(p.url);pend=[];renderThumbs();$('cTitle').value='';
+    upMsg('cMsg',`Бүлэг ${numTxt(num)} нэмэгдлээ (${ids.length} хуудас). `);
+    const a=document.createElement('a');a.href='#r-'+id;a.textContent='Одоо унших →';$('cMsg').append(a);
+    refresh();suggestNum();
+  }catch(err){upMsg('cMsg',errTxt(err)+(ids.length?` (${ids.length} хуудас байршсан)`:''),1)}
+  $('cSave').disabled=false;setTimeout(()=>{$('prog').classList.add('hide');$('progI').style.width='0'},800);
+});
+
+$('serBox').addEventListener('click',e=>{
+  const add=e.target.closest('[data-add]');if(add){setTimeout(()=>{$('cSer').value=add.dataset.add;suggestNum()},0);return}
+  const ds=e.target.closest('[data-delser]');
+  if(ds){const s=series.get(ds.dataset.delser);ask('«'+(s?.title||'')+'» устгах уу?','Цуврал, түүний бүх бүлэг, хуудасны зураг бүрмөсөн устна.',async()=>{
+    const chs=chOf(s.id);
+    try{for(const c of chs){await db.doc('chapters/'+c.id).delete();chapters.delete(c.id);for(const p of c.pages||[])try{await assets?.delete(p)}catch{}}
+      await db.doc('series/'+s.id).delete();series.delete(s.id);if(okId(s.coverId))try{await assets?.delete(s.coverId)}catch{}
+      location.hash='library';refresh()}catch(err){status(errTxt(err))}});return}
+  const dc=e.target.closest('[data-delch]');
+  if(dc){const c=chapters.get(dc.dataset.delch);ask('Бүлэг '+numTxt(c?.num)+' устгах уу?','Энэ бүлгийн хуудсуудын зураг бүрмөсөн устна.',async()=>{
+    try{await db.doc('chapters/'+c.id).delete();chapters.delete(c.id);for(const p of c.pages||[])try{await assets?.delete(p)}catch{}refresh()}catch(err){status(errTxt(err))}})}
+});
+$('dlgNo').addEventListener('click',()=>{$('dlg').close();dlgFn=null});
+$('dlgYes').addEventListener('click',()=>{$('dlg').close();const f=dlgFn;dlgFn=null;f&&f()});
+
+$('rCh').addEventListener('change',e=>{location.hash='r-'+e.target.value});
+$('mVert').addEventListener('click',()=>{rd.mode='vert';store.set('mode','vert');renderReader(rd.ch)});
+$('mPage').addEventListener('click',()=>{rd.mode='page';store.set('mode','page');renderReader(rd.ch)});
+$('rFull').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():$('vRead').requestFullscreen().catch(()=>{})}catch{}});
+$('rBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+addEventListener('keydown',e=>{
+  if($('vRead').classList.contains('hide')||rd.mode!=='page'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  const c=chapters.get(rd.ch),rtl=series.get(c?.seriesId)?.dir==='rtl';
+  if(e.key==='ArrowRight'){e.preventDefault();go(rtl?-1:1)}
+  if(e.key==='ArrowLeft'){e.preventDefault();go(rtl?1:-1)}
+  if(e.key===' '){e.preventDefault();go(1)}
+});
+
+/* ---------- boot ---------- */
+gateUI();route();
+status('Сан ачаалж байна…');
+(async()=>{
+  const cl=window.claude;
+  if(!cl?.use){loaded=true;status('Энэ хуудсыг claude.ai дээр нээж, нэвтэрсэн үед сан ажиллана.');refresh();route();return}
+  try{
+    const u=await cl.use('user');
+    if(u){try{canEdit=!!(await u.canEdit())}catch{}}
+  }catch{}
+  try{assets=await cl.use('assets')}catch{assets=null}
+  if(!assets)canEdit=false;
+  gateUI();
+  db=await cl.use('db');
+  if(!db){loaded=true;status('Санг үзэхийн тулд claude.ai-д нэвтэрнэ үү.');refresh();route();return}
+  let got={s:false,c:false};
+  const t=setTimeout(()=>status('Өгөгдөлд одоогоор хүрч чадахгүй байна. Харагдаж буй мэдээлэл хуучирсан байж магадгүй.'),10000);
+  const done=()=>{if(got.s&&got.c){clearTimeout(t);status('');loaded=true;refresh();route()}};
+  const err=e=>{clearTimeout(t);loaded=true;status(e?.code==='revoked'?'Сантай холбогдох боломжгүй боллоо.':'Санг ачаалахад алдаа гарлаа.');refresh()};
+  db.collection('series').onSnapshot(snap=>{
+    series=new Map(snap.docs.filter(d=>okId(d.id)).map(d=>{const x=d.data()||{};return[d.id,{id:d.id,title:String(x.title||'Нэргүй'),type:x.type==='manga'?'manga':'comic',dir:x.dir==='rtl'?'rtl':'ltr',author:String(x.author||''),genres:Array.isArray(x.genres)?x.genres.map(String):[],desc:String(x.desc||''),coverId:x.coverId,createdAt:+x.createdAt||0,updatedAt:+x.updatedAt||0}]}));
+    if(!snap.metadata.fromCache)got.s=true;
+    loaded=loaded||got.s;refresh();done();
+  },err);
+  db.collection('chapters').onSnapshot(snap=>{
+    chapters=new Map(snap.docs.filter(d=>okId(d.id)).map(d=>{const x=d.data()||{};return[d.id,{id:d.id,seriesId:String(x.seriesId||''),num:+x.num||0,title:String(x.title||''),pages:Array.isArray(x.pages)?x.pages.filter(okId):[],createdAt:+x.createdAt||0}]}));
+    if(!snap.metadata.fromCache)got.c=true;
+    refresh();done();
+  },err);
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#fSer input,#fSer textarea,#fSer select,#fCh input[type=text],#fCh input[type=number]').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
