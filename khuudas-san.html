@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Комик болон мангаг байршуулж, уншдаг сан.">
 <title>Хуудас комик сан</title>
-<meta name="claude:search" content="Комик болон манга байршуулж, уншдаг вэб сайт. Цуврал үүсгэж хавтас, бүлэг, хуудсуудын зургийг байршуулна; уншигчид сангаас хайж, босоо гүйлгэх эсвэл хуудас хуудсаар, мангад баруунаас зүүн тийш уншина. Хөх, шар өнгөтэй, растр цэгэн хээтэй комик загвартай. Webtoon, manga reader, comic hosting site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -43,6 +43,7 @@ nav .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px m
 nav .links{display:flex;gap:6px;flex-wrap:wrap}
 nav .links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500}
 nav .links a.on{background:var(--ink);color:var(--bg)}
+nav .links button{padding:10px 12px;border:0;border-radius:8px;background:transparent;color:inherit;font-weight:500}
 
 /* hero */
 .hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;border-bottom:2.5px solid #111216}
@@ -174,6 +175,8 @@ footer nav a{font-weight:700}
     <a href="#comics" data-v="comics">Комик</a>
     <a href="#manga" data-v="manga">Манга</a>
     <a href="#upload" data-v="upload" id="navUp">Байршуулах</a>
+    <a href="#login" data-v="login" id="navLogin">Нэвтрэх</a>
+    <button id="navOut" class="hide">Гарах</button>
   </div>
 </div></nav>
 
@@ -322,6 +325,17 @@ footer nav a{font-weight:700}
   <div id="rBody"></div>
 </section>
 
+<!-- LOGIN -->
+<section id="vLogin" class="band hide"><div class="wrap">
+  <form class="panel" id="fLogin" style="max-width:460px">
+    <h2>Нэвтрэх</h2>
+    <p>Комик байршуулах, засахын тулд админ нууц үгээ оруулна уу.</p>
+    <label class="f">Нууц үг<input type="password" id="lPass" autocomplete="current-password" required></label>
+    <div class="msg" id="lMsg"></div>
+    <button class="btn b" type="submit" id="lBtn">Нэвтрэх</button>
+  </form>
+</div></section>
+
 <!-- UPLOAD -->
 <section id="vUp" class="band hide"><div class="wrap">
   <div class="libhead"><h2 id="upTitle">Байршуулах</h2></div>
@@ -374,13 +388,14 @@ footer nav a{font-weight:700}
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blob=id=>'/_blob/'+encodeURIComponent(id);
+const okUrl=u=>typeof u==='string'&&(/^https:\/\/[a-z0-9.-]+\.blob\.vercel-storage\.com\//i.test(u)||/^\/files\/[A-Za-z0-9_.-]+$/.test(u));
 const okId=s=>typeof s==='string'&&/^[A-Za-z0-9_\-.~:@+]{1,200}$/.test(s);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const nat=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('hx.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('hx.'+k,JSON.stringify(v))}catch{}}};
 
-let db=null,assets=null,canEdit=false,loaded=false;
+const ss={get(k){try{return sessionStorage.getItem('hx.'+k)}catch{return null}},set(k,v){try{v==null?sessionStorage.removeItem('hx.'+k):sessionStorage.setItem('hx.'+k,v)}catch{}}};
+let mode=null,canEdit=false,loaded=false,key=ss.get('key')||'';
 let series=new Map(),chapters=new Map();
 let filt={type:'all',q:'',genre:'',sort:'new'};
 let rd={mode:store.get('mode','vert'),page:0,ch:null};
@@ -407,7 +422,7 @@ function renderChips(){
 }
 function cardHTML(s){
   const n=chOf(s.id).length;
-  const cov=okId(s.coverId)?`<img src="${blob(s.coverId)}" alt="" loading="lazy">`:`<div class="ph">${esc(s.title)}</div>`;
+  const cov=okUrl(s.coverUrl)?`<img src="${esc(s.coverUrl)}" alt="" loading="lazy">`:`<div class="ph">${esc(s.title)}</div>`;
   return `<a class="card" href="#s-${esc(s.id)}"><div class="cov">${cov}<span class="tag${s.type==='manga'?' m':''}">${typeName(s.type)}</span></div><h3>${esc(s.title)}</h3><small>${n} бүлэг${s.author?' · '+esc(s.author):''}</small></a>`;
 }
 function renderGrid(){
@@ -434,7 +449,7 @@ function renderSeries(id){
   const s=series.get(id),box=$('serBox');
   if(!s){box.innerHTML=loaded?'<p>Цуврал олдсонгүй. <a href="#library">Сан руу буцах</a></p>':'<p>Ачаалж байна…</p>';return}
   const chs=chOf(id),seen=read[id]||{};
-  const cov=okId(s.coverId)?`<img src="${blob(s.coverId)}" alt="">`:`<div class="ph">${esc(s.title)}</div>`;
+  const cov=okUrl(s.coverUrl)?`<img src="${esc(s.coverUrl)}" alt="">`:`<div class="ph">${esc(s.title)}</div>`;
   const first=chs[0],last=chs.find(c=>c.id===seen.last);
   box.innerHTML=`<div class="ser">
     <div class="cov">${cov}<span class="tag${s.type==='manga'?' m':''}">${typeName(s.type)}</span></div>
@@ -467,16 +482,16 @@ function renderReader(cid){
   $('rCh').innerHTML=chs.map(x=>`<option value="${esc(x.id)}"${x.id===cid?' selected':''}>Бүлэг ${esc(numTxt(x.num))}</option>`).join('');
   $('mVert').classList.toggle('on',rd.mode==='vert');$('mPage').classList.toggle('on',rd.mode==='page');
   $('mDir').textContent=rtl?'Баруун→Зүүн':'Зүүн→Баруун';$('mDir').classList.toggle('hide',rd.mode!=='page');
-  const pages=(c.pages||[]).filter(okId),i=chs.findIndex(x=>x.id===cid),prev=chs[i-1],next=chs[i+1];
+  const pages=(c.pages||[]).filter(okUrl),i=chs.findIndex(x=>x.id===cid),prev=chs[i-1],next=chs[i+1];
   const end=`<div class="rend">${prev?`<a class="btn" href="#r-${esc(prev.id)}">← Өмнөх бүлэг</a>`:''}<a class="btn" href="#s-${esc(c.seriesId)}">Бүлгийн жагсаалт</a>${next?`<a class="btn y" href="#r-${esc(next.id)}">Дараагийн бүлэг →</a>`:''}</div>`;
   if(!pages.length){$('rBody').innerHTML='<p style="padding:40px;text-align:center">Энэ бүлэгт хуудас алга.</p>'+end;return}
   if(rd.mode==='vert'){
-    $('rBody').innerHTML=`<div class="vert">${pages.map((p,k)=>`<img src="${blob(p)}" alt="Хуудас ${k+1}" loading="${k<3?'eager':'lazy'}" onload="this.classList.add('ok')">`).join('')}</div>`+end;
+    $('rBody').innerHTML=`<div class="vert">${pages.map((p,k)=>`<img src="${esc(p)}" alt="Хуудас ${k+1}" loading="${k<3?'eager':'lazy'}" onload="this.classList.add('ok')">`).join('')}</div>`+end;
   }else{
     rd.page=Math.max(0,Math.min(rd.page,pages.length));
     if(rd.page===pages.length){$('rBody').innerHTML=`<div class="single"><div style="text-align:center"><h2 style="font-size:28px;margin-bottom:8px">Бүлэг дууслаа</h2></div><button class="hz ${rtl?'r':'l'}" data-go="-1" aria-label="Өмнөх хуудас"></button></div>`+end;return}
-    $('rBody').innerHTML=`<div class="single"><img src="${blob(pages[rd.page])}" alt="Хуудас ${rd.page+1}"><button class="hz l" data-go="${rtl?1:-1}" aria-label="${rtl?'Дараах':'Өмнөх'} хуудас"></button><button class="hz r" data-go="${rtl?-1:1}" aria-label="${rtl?'Өмнөх':'Дараах'} хуудас"></button><span class="pgnum">${rd.page+1} / ${pages.length}</span></div>`;
-    const nx=pages[rd.page+1];if(nx){const im=new Image();im.src=blob(nx)}
+    $('rBody').innerHTML=`<div class="single"><img src="${esc(pages[rd.page])}" alt="Хуудас ${rd.page+1}"><button class="hz l" data-go="${rtl?1:-1}" aria-label="${rtl?'Дараах':'Өмнөх'} хуудас"></button><button class="hz r" data-go="${rtl?-1:1}" aria-label="${rtl?'Өмнөх':'Дараах'} хуудас"></button><span class="pgnum">${rd.page+1} / ${pages.length}</span></div>`;
+    const nx=pages[rd.page+1];if(nx){const im=new Image();im.src=nx}
   }
   markRead(c);
 }
@@ -510,10 +525,8 @@ function dropZone(el,fn){
 }
 function upMsg(id,t,err){$(id).textContent=t;$(id).className='msg'+(err?' err':'')}
 function errTxt(e){
-  if(e?.code==='quota_exceeded')return 'Хадгалах зай дүүрсэн байна: '+(e.message||'');
-  if(e?.code==='invalid_argument')return 'Танд хадгалах эрх алга эсвэл өгөгдөл буруу байна.';
-  if(e?.code==='unsupported_type')return e.message;
-  return 'Алдаа гарлаа'+(e?.message?': '+e.message:'')+'. Дахин оролдоно уу.';
+  const m={unauthorized:'Нууц үг буруу эсвэл нэвтрэх хугацаа дууссан. Дахин нэвтэрнэ үү.',not_configured:'Хадгалах сан (Vercel Blob) тохируулагдаагүй байна.',series_not_found:'Цуврал олдсонгүй.',title_required:'Нэрээ оруулна уу.',bad_type:'Зөвхөн JPG, PNG, WebP, GIF зураг байршуулна.',network:'Сүлжээний алдаа. Интернэтээ шалгаад дахин оролдоно уу.'};
+  return m[e?.code]||('Алдаа гарлаа'+(e?.message?': '+e.message:'')+'. Дахин оролдоно уу.');
 }
 function openEdit(id){
   editId=id&&series.has(id)?id:null;
@@ -525,7 +538,7 @@ function openEdit(id){
   $('upTitle').textContent=s?'Засах':'Байршуулах';
   if(s){
     $('sTitle').value=s.title||'';$('sType').value=s.type||'comic';$('sDir').value=s.dir||'ltr';$('sAuthor').value=s.author||'';$('sGenres').value=(s.genres||[]).join(', ');$('sDesc').value=s.desc||'';
-    covFile=null;const p=$('covPrev');if(okId(s.coverId)){p.src=blob(s.coverId);p.classList.remove('hide')}else p.classList.add('hide');
+    covFile=null;const p=$('covPrev');if(okUrl(s.coverUrl)){p.src=s.coverUrl;p.classList.remove('hide')}else p.classList.add('hide');
   }
 }
 function resetSer(){$('fSer').reset();covFile=null;$('covPrev').classList.add('hide');editId=null}
@@ -537,14 +550,15 @@ function ask(h,p,fn){$('dlgH').textContent=h;$('dlgP').textContent=p;dlgFn=fn;tr
 /* ---------- routing ---------- */
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
-  const show=v=>{for(const k of['vHome','vSeries','vRead','vUp'])$(k).classList.toggle('hide',k!==v);document.querySelector('footer').classList.toggle('hide',v==='vRead');$('top').classList.toggle('hide',v==='vRead')};
+  const show=v=>{for(const k of['vHome','vSeries','vRead','vUp','vLogin'])$(k).classList.toggle('hide',k!==v);document.querySelector('footer').classList.toggle('hide',v==='vRead');$('top').classList.toggle('hide',v==='vRead')};
   for(const a of document.querySelectorAll('nav .links a'))a.classList.toggle('on',a.dataset.v===(h||'library'));
   if(h.startsWith('s-')){show('vSeries');renderSeries(h.slice(2));scrollTo(0,0);return}
   if(h.startsWith('r-')){show('vRead');renderReader(h.slice(2));scrollTo(0,0);return}
+  if(h==='login'){show('vLogin');$('lMsg').textContent='';scrollTo(0,0);return}
   if(h==='upload'||h.startsWith('edit-')){
     show('vUp');
     const no=!canEdit;
-    $('upNote').textContent=no?(assets===null&&loaded?'Байршуулах эрх зөвхөн засварлагч (Editor) болон эзэмшигчид байна. Та сангаас комик уншиж болно.':'Ачаалж байна…'):'';
+    $('upNote').innerHTML=no?(!loaded?'Ачаалж байна…':mode==='none'?'Хадгалах сан (Vercel Blob) тохируулагдаагүй байна. README-ийн зааврыг үзнэ үү.':'Байршуулахын тулд эхлээд <a href="#login">нэвтэрнэ үү</a>.'):'';
     $('upNote').classList.toggle('hide',!no);$('upForms').classList.toggle('hide',no);
     openEdit(h.startsWith('edit-')?h.slice(5):null);fillSerSelect();scrollTo(0,0);return}
   show('vHome');
@@ -560,6 +574,8 @@ function refresh(){
 }
 function gateUI(){
   for(const id of['navUp','heroUp','libUp'])$(id).classList.toggle('hide',!canEdit);
+  $('navLogin').classList.toggle('hide',canEdit||mode==='none');
+  $('navOut').classList.toggle('hide',!canEdit||!key);
 }
 
 /* ---------- events ---------- */
@@ -575,61 +591,90 @@ dropZone($('pgDrop'),addPages);
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const [x]=pend.splice(+b.dataset.rm,1);URL.revokeObjectURL(x.url);renderThumbs();upMsg('cMsg',pend.length?pend.length+' хуудас бэлэн':'')});
 $('cSer').addEventListener('change',suggestNum);
 
+async function api(op,extra){
+  let r;
+  try{r=await fetch('/api/library',{method:'POST',headers:{'content-type':'application/json','x-admin-key':key},body:JSON.stringify({op,...extra})})}catch{throw{code:'network'}}
+  let d={};try{d=await r.json()}catch{}
+  if(r.status===401){if(op!=='login')setAdmin(false);throw{code:'unauthorized'}}
+  if(!r.ok)throw{code:d.error||'error'};
+  if(d.series)applyLib(d);
+  return d;
+}
+async function uploadFile(file,folder){
+  if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw{code:'bad_type'};
+  if(mode==='blob'){
+    const {upload}=await import('/vendor/blob-client.js');
+    const name='comics/'+folder+'/'+(file.name.replace(/[^A-Za-z0-9._-]/g,'_')||'page');
+    const r=await upload(name,file,{access:'public',contentType:file.type,handleUploadUrl:'/api/upload',clientPayload:key,multipart:file.size>8e6});
+    return r.url;
+  }
+  let r;
+  try{r=await fetch('/api/upload-local?name='+encodeURIComponent(file.name),{method:'POST',headers:{'content-type':file.type,'x-admin-key':key},body:file})}catch{throw{code:'network'}}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw{code:d.error||'upload_failed'};
+  return d.url;
+}
+function setAdmin(on,k){
+  if(k!==undefined){key=k;ss.set('key',k||null)}
+  canEdit=on;if(!on&&k===undefined){key='';ss.set('key',null)}
+  gateUI();refresh();
+  const h=location.hash.slice(1);if(h==='upload'||h.startsWith('edit-'))route();
+}
+$('fLogin').addEventListener('submit',async e=>{
+  e.preventDefault();const k=$('lPass').value;$('lBtn').disabled=true;
+  const prev=key;key=k;
+  try{await api('login');setAdmin(true,k);$('lPass').value='';location.hash='upload'}
+  catch(err){key=prev;upMsg('lMsg',err.code==='unauthorized'?'Нууц үг буруу байна.':errTxt(err),1)}
+  $('lBtn').disabled=false;
+});
+$('navOut').addEventListener('click',()=>{setAdmin(false);location.hash='library'});
+
 $('fSer').addEventListener('submit',async e=>{
-  e.preventDefault();if(!db)return;
+  e.preventDefault();if(!canEdit)return;
   const title=$('sTitle').value.trim();if(!title){upMsg('sMsg','Нэрээ оруулна уу.',1);return}
   $('sSave').disabled=true;
   try{
     const old=editId?series.get(editId):null;
-    let coverId=old?.coverId||null;
-    if(covFile){if(!assets)throw{message:'Зураг байршуулах эрх алга'};upMsg('sMsg','Хавтас байршуулж байна…');const r=await assets.upload(covFile);coverId=r.id}
-    const id=old?old.id:rid();
-    const body={title,type:$('sType').value,dir:$('sDir').value,author:$('sAuthor').value.trim(),genres:$('sGenres').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),desc:$('sDesc').value.trim(),coverId,createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
-    await db.doc('series/'+id).set(body);
-    series.set(id,{id,...body});
+    let coverUrl=old?.coverUrl||null;
+    if(covFile){upMsg('sMsg','Хавтас байршуулж байна…');coverUrl=await uploadFile(covFile,'covers')}
+    const item={id:old?.id,title,type:$('sType').value,dir:$('sDir').value,author:$('sAuthor').value.trim(),genres:$('sGenres').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),desc:$('sDesc').value.trim(),coverUrl};
+    const d=await api('saveSeries',{item});
     upMsg('sMsg',old?'Хадгаллаа.':'«'+title+'» цуврал үүслээ. Одоо бүлгээ нэмнэ үү.');
-    if(old){location.hash='s-'+id}else{resetSer();fillSerSelect(id);refresh();$('fCh').scrollIntoView({behavior:'smooth'})}
+    if(old){location.hash='s-'+d.id}else{resetSer();fillSerSelect(d.id);$('fCh').scrollIntoView({behavior:'smooth'})}
   }catch(err){upMsg('sMsg',errTxt(err),1)}
   $('sSave').disabled=false;
 });
 
 $('fCh').addEventListener('submit',async e=>{
-  e.preventDefault();if(!db||!assets)return;
+  e.preventDefault();if(!canEdit)return;
   const sid=$('cSer').value;if(!series.has(sid)){upMsg('cMsg','Эхлээд цуврал сонгоно уу.',1);return}
   if(!pend.length){upMsg('cMsg','Хуудсын зураг сонгоно уу.',1);return}
   $('cSave').disabled=true;$('prog').classList.remove('hide');
-  const ids=[];
+  const urls=[];
   try{
     for(let k=0;k<pend.length;k++){
       upMsg('cMsg',`Хуудас ${k+1} / ${pend.length} байршуулж байна…`);
-      const r=await assets.upload(pend[k].file);ids.push(r.id);
+      urls.push(await uploadFile(pend[k].file,'pages'));
       $('progI').style.width=((k+1)/pend.length*100)+'%';
     }
-    const id=rid(),num=parseFloat($('cNum').value)||0;
-    const body={seriesId:sid,num,title:$('cTitle').value.trim(),pages:ids,createdAt:Date.now()};
-    await db.doc('chapters/'+id).set(body);
-    chapters.set(id,{id,...body});
-    const s=series.get(sid);
-    try{await db.doc('series/'+sid).update({updatedAt:Date.now()})}catch{}
+    const num=parseFloat($('cNum').value)||0;
+    const d=await api('saveChapter',{item:{seriesId:sid,num,title:$('cTitle').value.trim(),pages:urls}});
     for(const p of pend)URL.revokeObjectURL(p.url);pend=[];renderThumbs();$('cTitle').value='';
-    upMsg('cMsg',`Бүлэг ${numTxt(num)} нэмэгдлээ (${ids.length} хуудас). `);
-    const a=document.createElement('a');a.href='#r-'+id;a.textContent='Одоо унших →';$('cMsg').append(a);
-    refresh();suggestNum();
-  }catch(err){upMsg('cMsg',errTxt(err)+(ids.length?` (${ids.length} хуудас байршсан)`:''),1)}
+    upMsg('cMsg',`Бүлэг ${numTxt(num)} нэмэгдлээ (${urls.length} хуудас). `);
+    const a=document.createElement('a');a.href='#r-'+d.id;a.textContent='Одоо унших →';$('cMsg').append(a);
+    suggestNum();
+  }catch(err){upMsg('cMsg',errTxt(err)+(urls.length?` (${urls.length} хуудас байршсан)`:''),1)}
   $('cSave').disabled=false;setTimeout(()=>{$('prog').classList.add('hide');$('progI').style.width='0'},800);
 });
 
 $('serBox').addEventListener('click',e=>{
   const add=e.target.closest('[data-add]');if(add){setTimeout(()=>{$('cSer').value=add.dataset.add;suggestNum()},0);return}
   const ds=e.target.closest('[data-delser]');
-  if(ds){const s=series.get(ds.dataset.delser);ask('«'+(s?.title||'')+'» устгах уу?','Цуврал, түүний бүх бүлэг, хуудасны зураг бүрмөсөн устна.',async()=>{
-    const chs=chOf(s.id);
-    try{for(const c of chs){await db.doc('chapters/'+c.id).delete();chapters.delete(c.id);for(const p of c.pages||[])try{await assets?.delete(p)}catch{}}
-      await db.doc('series/'+s.id).delete();series.delete(s.id);if(okId(s.coverId))try{await assets?.delete(s.coverId)}catch{}
-      location.hash='library';refresh()}catch(err){status(errTxt(err))}});return}
+  if(ds){const s=series.get(ds.dataset.delser);if(!s)return;ask('«'+s.title+'» устгах уу?','Цуврал, түүний бүх бүлэг, хуудасны зураг бүрмөсөн устна.',async()=>{
+    try{await api('deleteSeries',{id:s.id});location.hash='library'}catch(err){status(errTxt(err))}});return}
   const dc=e.target.closest('[data-delch]');
-  if(dc){const c=chapters.get(dc.dataset.delch);ask('Бүлэг '+numTxt(c?.num)+' устгах уу?','Энэ бүлгийн хуудсуудын зураг бүрмөсөн устна.',async()=>{
-    try{await db.doc('chapters/'+c.id).delete();chapters.delete(c.id);for(const p of c.pages||[])try{await assets?.delete(p)}catch{}refresh()}catch(err){status(errTxt(err))}})}
+  if(dc){const c=chapters.get(dc.dataset.delch);if(!c)return;ask('Бүлэг '+numTxt(c.num)+' устгах уу?','Энэ бүлгийн хуудсуудын зураг бүрмөсөн устна.',async()=>{
+    try{await api('deleteChapter',{id:c.id})}catch(err){status(errTxt(err))}})}
 });
 $('dlgNo').addEventListener('click',()=>{$('dlg').close();dlgFn=null});
 $('dlgYes').addEventListener('click',()=>{$('dlg').close();const f=dlgFn;dlgFn=null;f&&f()});
@@ -648,36 +693,24 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- boot ---------- */
+function applyLib(d){
+  mode=d.mode||mode;
+  const sr=d.series&&typeof d.series==='object'?d.series:{},cr=d.chapters&&typeof d.chapters==='object'?d.chapters:{};
+  series=new Map(Object.entries(sr).map(([id,x])=>[id,{id,title:String(x.title||'Нэргүй'),type:x.type==='manga'?'manga':'comic',dir:x.dir==='rtl'?'rtl':'ltr',author:String(x.author||''),genres:Array.isArray(x.genres)?x.genres.map(String):[],desc:String(x.desc||''),coverUrl:okUrl(x.coverUrl)?x.coverUrl:null,createdAt:+x.createdAt||0,updatedAt:+x.updatedAt||0}]));
+  chapters=new Map(Object.entries(cr).map(([id,x])=>[id,{id,seriesId:String(x.seriesId||''),num:+x.num||0,title:String(x.title||''),pages:Array.isArray(x.pages)?x.pages.filter(okUrl):[],createdAt:+x.createdAt||0}]));
+  loaded=true;refresh();
+}
 gateUI();route();
 status('Сан ачаалж байна…');
 (async()=>{
-  const cl=window.claude;
-  if(!cl?.use){loaded=true;status('Энэ хуудсыг claude.ai дээр нээж, нэвтэрсэн үед сан ажиллана.');refresh();route();return}
   try{
-    const u=await cl.use('user');
-    if(u){try{canEdit=!!(await u.canEdit())}catch{}}
-  }catch{}
-  try{assets=await cl.use('assets')}catch{assets=null}
-  if(!assets)canEdit=false;
-  gateUI();
-  db=await cl.use('db');
-  if(!db){loaded=true;status('Санг үзэхийн тулд claude.ai-д нэвтэрнэ үү.');refresh();route();return}
-  let got={s:false,c:false};
-  const t=setTimeout(()=>status('Өгөгдөлд одоогоор хүрч чадахгүй байна. Харагдаж буй мэдээлэл хуучирсан байж магадгүй.'),10000);
-  const done=()=>{if(got.s&&got.c){clearTimeout(t);status('');loaded=true;refresh();route()}};
-  const err=e=>{clearTimeout(t);loaded=true;status(e?.code==='revoked'?'Сантай холбогдох боломжгүй боллоо.':'Санг ачаалахад алдаа гарлаа.');refresh()};
-  db.collection('series').onSnapshot(snap=>{
-    series=new Map(snap.docs.filter(d=>okId(d.id)).map(d=>{const x=d.data()||{};return[d.id,{id:d.id,title:String(x.title||'Нэргүй'),type:x.type==='manga'?'manga':'comic',dir:x.dir==='rtl'?'rtl':'ltr',author:String(x.author||''),genres:Array.isArray(x.genres)?x.genres.map(String):[],desc:String(x.desc||''),coverId:x.coverId,createdAt:+x.createdAt||0,updatedAt:+x.updatedAt||0}]}));
-    if(!snap.metadata.fromCache)got.s=true;
-    loaded=loaded||got.s;refresh();done();
-  },err);
-  db.collection('chapters').onSnapshot(snap=>{
-    chapters=new Map(snap.docs.filter(d=>okId(d.id)).map(d=>{const x=d.data()||{};return[d.id,{id:d.id,seriesId:String(x.seriesId||''),num:+x.num||0,title:String(x.title||''),pages:Array.isArray(x.pages)?x.pages.filter(okId):[],createdAt:+x.createdAt||0}]}));
-    if(!snap.metadata.fromCache)got.c=true;
-    refresh();done();
-  },err);
-})();
-}
+    const r=await fetch('/api/library',{cache:'no-store'});
+    const d=await r.json();if(!r.ok)throw d;
+    applyLib(d);
+    status(mode==='none'?'Хадгалах сан (Vercel Blob) холбогдоогүй байна. README-ийн зааврын дагуу тохируулна уу.':'');
+  }catch{loaded=true;status('Санг ачаалж чадсангүй. Хуудсаа дахин ачаална уу.');refresh()}
+  if(mode&&mode!=='none'){try{await api('login');canEdit=true}catch{canEdit=false;if(key){key='';ss.set('key',null)}}}
+  gateUI();refresh();route();
+})();}
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#fSer input,#fSer textarea,#fSer select,#fCh input[type=text],#fCh input[type=number]').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
