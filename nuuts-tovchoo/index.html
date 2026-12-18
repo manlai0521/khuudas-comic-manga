@@ -53,13 +53,19 @@ h2{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 18px;font-weight:90
 .pg{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#1f2547}
 .pg i{display:block;height:100%;width:0;background:var(--red)}
 .tog{min-width:64px}
-#pn{max-width:720px;margin:0 auto;padding:14px 8px 0}
-.mpg{position:relative;background:#fbfaf5;padding:12px 12px 30px;margin:0 0 18px;container-type:inline-size;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#pn{max-width:1100px;margin:0 auto;padding:14px 8px 0}
+.mpg{position:relative;background:#fbfaf5;padding:12px 12px 30px;margin:0 auto 18px;max-width:720px;container-type:inline-size;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 .row{display:flex;gap:9px;margin:0 0 9px;align-items:flex-start}
 .row:last-of-type{margin-bottom:0}
 .pan{position:relative;margin:0;border:3px solid #111;overflow:hidden;background:#111}
 .pan svg{display:block;width:100%;height:100%}
-.mono .pan svg,.mono .ch svg{filter:grayscale(1) contrast(1.28) brightness(1.06)}
+.mpg.imp{max-width:none;width:min(100%,calc((100vh - 96px)*var(--ar) + 20px));width:min(100%,calc((100dvh - 96px)*var(--ar) + 20px));padding:10px 10px 28px}
+.pan.im{flex:1 1 auto;width:100%;border:0;background:#fbfaf5}
+.pan.im img{display:block;width:100%;height:auto}
+.pan a.dl{text-decoration:none}
+.ch img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:50% 30%}
+@media (max-width:600px){#pn{padding:10px 4px 0}.mpg.imp{padding:5px 5px 24px}}
+.mono .pan img,.mono .ch img,.mono .pan svg,.mono .ch svg{filter:grayscale(1) contrast(1.28) brightness(1.06)}
 .mono .pan::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.55) .7px,transparent 1.1px) 0 0/5px 5px;mix-blend-mode:multiply;opacity:.09;pointer-events:none;z-index:1}
 .pno{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:700 12px Rubik,Arial,sans-serif;color:#777}
 .b{position:absolute;font:500 clamp(11px,2.9cqw,15px)/1.28 Rubik,"Segoe UI",Arial,sans-serif;padding:.45em .7em;border-radius:1.3em;background:#fff;color:#111;border:2px solid #111;text-align:center;z-index:2}
@@ -1263,6 +1269,11 @@ CH.push(
 ]}
 );
 
+{const p=location.pathname,m=p.match(/^(.*\/)nuuts-tovchoo(\/|\/index\.html)?$/),D=(m?m[1]:p.replace(/[^/]*$/,''))+'nuuts-tovchoo/img/';
+const I=(n,w,h,a)=>({img:D+n+'.webp',n,w,h,a});
+CH[0].ps=[I('01',891,1152,'Эрт урьдын цагт... Чингис хааны угийн эх нь дээд тэнгэрээс заяат төрсөн Бөртэ чоно ажээ.'),'/',I('02',1158,864,'Түүний гэргий нь Гуа марал ажээ.'),'/',I('03',1242,800,'Тэд Тэнгисийг гэтэлж ирэв.'),'/',I('04',1056,942,'Онон мөрний эх, Бурхан Халдунд нутаглаж Батцагаан хүүтэй болов.'),'/',I('05',864,1158,'Бөртэ чоноос эхэлсэн угсаа: Бөртэ чоно, Батцагаан, Тамача, Хоричар мэргэн, Уужим буурал, Саль-хачау, Ихнүдэн, Шинсочи, Харчу, Боржигидай мэргэн, Торголжин баян, Дува сохор, Добу мэргэн.'),'/',I('06',1088,917,'Дува сохор ганц нүдээрээ гурван нүүдлийн газар хардаг байв.'),'/',I('07',1120,893,'Хар тэргэн дээрх охин ямар сайхан бэ!'),'/',I('08',927,1119,'Хүнд өгөөгүй бол дүүдээ гуйж авъя! Хорилдай мэргэний охин Алун гуа. Добу мэргэн Алун гуаг авч, Бүгүнүтэй, Бэлгүнүтэй хоёр хүүтэй болов.')];CH[0].cv=0;
+CH[1].ps=[I('09',1344,756,'Дува сохор нас барав. Дөрвөн хүү нь авга ахаа орхин, Дөрвөн овог болон салав.'),'/',I('10',1344,756,'Добу мэргэн Тогоцог өндөрт ан хийв. Шарсан махнаасаа өгөөч! Урианхай хүн махаа хуваан өгөв.'),'/',I('11',1344,756,'Замд нэгэн ядуу хүн хүүгээ хөтлөн явав. Махнаас өгвөл хүүгээ өгье.'),'/',I('12',1344,756,'Добу бугын нэг гуяыг өгч, хүүг авчирч зарц болгов.')];CH[1].cv=1;
+{const o=CH[2].ps.filter(e=>e!=='/');CH[2].ps=[I('13',1344,756,'Добу нас барсны хойно Алун гуа гурван хүү төрүүлэв. Буха хатаги, Бухату салжи, Бодончар.'),'/',I('14',895,1120,'Эцэггүй атлаа гурван хүү төрүүлэв... Малигийн хүүхэд болов уу? Эх нь үүнийг сонсов.'),'/',I('15',895,1120,'Нэгэн хавар Алун гуа таван хүүгээ эгнүүлэн суулгав. Нэг нэг сум ав. Хугал! Амархан хугарав.'),'/',o[7],o[8],'/',I('17',1024,1024,'Шөнө бүр шар цагаан хүн тооноор орж, гэгээ нь хэвлийд минь шингэдэг байв.'),'/',I('18',1024,1024,'Энэ гурав бол тэнгэрийн хүү. Ганцаар салвал нэг сум шиг амархан хугарна.'),'/',o[12]];CH[2].cv=2}}
 CH.forEach(c=>c.pl=c.ps.filter(e=>e!=='/'));
 
 /* ---------- app ---------- */
@@ -1271,14 +1282,14 @@ const KEY='ntk-pos';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
 const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
 const bub=b=>{const [k,x,y,w,txt,tail]=b;return `<div class="b ${k}${tail&&tail!='none'?' t-'+tail:''}" style="left:${x}%;top:${y}%;width:${w}%">${txt}</div>`};
-const panel=(p,i)=>`<figure class="pan" id="p${i}" data-i="${i}" style="flex:${(400/p[0]).toFixed(3)} 1 0;aspect-ratio:400/${p[0]}"><svg viewBox="0 0 400 ${p[0]}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Самбар ${i+1}">${p[1]()}</svg>${p[2].map(bub).join('')}<button class="dl" data-dl aria-label="Самбар ${i+1}-ийг зураг болгон татах" title="Зураг татах">⤓</button></figure>`;
+const panel=(p,i)=>p.img?`<figure class="pan im" id="p${i}" data-i="${i}"><img src="${p.img}" width="${p.w}" height="${p.h}" alt="${p.a}" loading="${i<2?'eager':'lazy'}" decoding="async"><a class="dl" href="${p.img}" download="nuuts-tovchoo-${p.n}.webp" aria-label="Самбар ${i+1}-ийн зургийг татах" title="Зураг татах">⤓</a></figure>`:`<figure class="pan" id="p${i}" data-i="${i}" style="flex:${(400/p[0]).toFixed(3)} 1 0;aspect-ratio:400/${p[0]}"><svg viewBox="0 0 400 ${p[0]}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Самбар ${i+1}">${p[1]()}</svg>${p[2].map(bub).join('')}<button class="dl" data-dl aria-label="Самбар ${i+1}-ийг зураг болгон татах" title="Зураг татах">⤓</button></figure>`;
 
-function pages(c){let out='',pg=[],row=[],i=0,n=1;const fr=()=>{if(row.length){pg.push(`<div class="row">${row.join('')}</div>`);row=[]}},fp=()=>{fr();if(pg.length){out+=`<section class="mpg" aria-label="Хуудас ${n}">${pg.join('')}<span class="pno">${n++}</span></section>`;pg=[]}};for(const e of c.ps){if(e==='/'){fp();continue}row.push(panel(e,i++));if(!e[3])fr()}fp();return out}
+function pages(c){let out='',pg=[],row=[],i=0,n=1,k=0,im=null;const fr=()=>{if(row.length){pg.push(`<div class="row">${row.join('')}</div>`);row=[]}},fp=()=>{fr();if(pg.length){const a=k==1&&im?` imp" style="--ar:${(im.w/im.h).toFixed(4)}`:'';out+=`<section class="mpg${a}" aria-label="Хуудас ${n}">${pg.join('')}<span class="pno">${n++}</span></section>`;pg=[]}k=0;im=null};for(const e of c.ps){if(e==='/'){fp();continue}k++;if(e.img)im=e;row.push(panel(e,i++));if(!e[3])fr()}fp();return out}
 const CK='ntk-col2',setCol=on=>{$('rd').classList.toggle('mono',!on);$('tg').setAttribute('aria-pressed',on?'true':'false');$('tg').textContent=on?'Өнгөт':'Хар цагаан';try{localStorage.setItem(CK,on?'1':'0')}catch(e){}};
 let colOn=true;try{const v=localStorage.getItem(CK);if(v!==null)colOn=v==='1'}catch(e){}
 setCol(colOn);
 $('tg').addEventListener('click',()=>{colOn=!colOn;setCol(colOn)});
-$('ls').innerHTML=CH.map((c,i)=>{const p=c.pl[c.cv];return `<button class="ch" data-c="${c.id}"><svg viewBox="0 0 400 ${p[0]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p[1]()}</svg><div><small>${i+1}-р бүлэг</small><b>${c.t}</b><span>${c.d}</span><em>${c.pl.length} самбар</em></div></button>`}).join('');
+$('ls').innerHTML=CH.map((c,i)=>{const p=c.pl[c.cv];return `<button class="ch" data-c="${c.id}">${p.img?`<img src="${p.img}" alt="" loading="lazy" decoding="async">`:`<svg viewBox="0 0 400 ${p[0]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p[1]()}</svg>`}<div><small>${i+1}-р бүлэг</small><b>${c.t}</b><span>${c.d}</span><em>${c.pl.length} самбар</em></div></button>`}).join('');
 $('ls').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)location.hash=b.dataset.c});
 $('go').addEventListener('click',()=>{save(null);location.hash='ch1'});
 $('cont').addEventListener('click',()=>{const s=load();if(s){pending=s.i;location.hash=s.c}});
