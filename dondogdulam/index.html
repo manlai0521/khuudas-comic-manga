@@ -27,6 +27,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h2{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 18px;font-weight:900}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:12px}
+.cast figure{margin:0;background:#141a33;border:2px solid #2c3566;border-radius:14px;overflow:hidden;text-align:center}
+.cast svg{display:block;width:100%;aspect-ratio:1;background:linear-gradient(#2a3a72,#7a5a9a)}
+.cast figcaption{padding:8px 8px 10px;font:700 15px Rubik,Arial,sans-serif;color:#fff}
+.cast small{display:block;font-weight:500;font-size:12px;color:#b8c0e0;margin-top:2px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .ch{display:block;text-align:left;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);color:var(--ink)}
 .ch svg{display:block;width:100%;aspect-ratio:16/10;height:auto}
@@ -73,7 +78,7 @@ h2{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 18px;font-weight:90
 #nx{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:6;width:56px;height:56px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.lib{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(10,13,28,.6);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,.45)}
+.mt{font-size:14px!important;color:#cfd3ec!important;margin:-8px 0 18px!important;font-weight:600}.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.cast figure{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}.cast svg{display:block;width:100%;height:auto;aspect-ratio:4/5;background:linear-gradient(#dfe9f7,#fbf3e2)}.cast figcaption{padding:8px 12px 12px}.cast b{display:block;font-size:16px;line-height:1.25}.cast span{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:3px}.cnote{color:var(--mut);font-size:14px;margin:12px 0 0}.lib{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(10,13,28,.6);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,.45)}
 </style>
 </head>
 <body>
@@ -90,6 +95,12 @@ h2{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 18px;font-weight:90
 <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <radialGradient id="fglow"><stop offset="0" stop-color="#ffb03a" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+<radialGradient id="sunG" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffcf3a"/><stop offset="1" stop-color="#ee7418"/></radialGradient>
+<radialGradient id="moonG" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e9eef8"/><stop offset="1" stop-color="#b9c6e0"/></radialGradient>
+<radialGradient id="mglow"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".75"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="shD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+<linearGradient id="shM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+<linearGradient id="watG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#001" stop-opacity=".25"/></linearGradient>
 <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
 </defs></svg>
 
@@ -100,12 +111,18 @@ h2{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 18px;font-weight:90
     <div class="in">
       <h1>Эх дагина Дондогдулам</h1>
       <p>Монголын сүүлчийн хатан, Богд хааны эх дагинын түүх, манга маягаар.</p>
+      <p class="mt">Манга · Зүүнээс баруун · Монгол түүх, Намтар</p>
       <div class="btns"><button class="btn" id="go">Эхнээс унших</button><button class="btn alt" id="cont" hidden>Үргэлжлүүлэх</button></div>
     </div>
   </header>
   <section class="band"><div class="wrap">
     <h2>Бүлгүүд</h2>
     <div class="list" id="ls"></div>
+  </div></section>
+  <section class="band" id="castB" hidden><div class="wrap">
+    <h2>Гол дүрүүд</h2>
+    <div class="cast" id="cast"></div>
+    <p class="cnote">Дүр бүр бүх бүлэгт ижил малгай, үс, дээл, морьтойгоор гардаг.</p>
   </div></section>
   <section class="band about"><div class="wrap">
     <h2>Комикийн тухай</h2>
@@ -138,17 +155,17 @@ const OL=' stroke="#1d1216" stroke-width="1.8" stroke-linejoin="round"';
 const G=(x,y,s,inner,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${inner}</g>`;
 const sky=(k,h)=>`<rect width="400" height="${h}" fill="url(#k${k})"/>`;
 const flat=(c,h)=>`<rect width="400" height="${h}" fill="${c}"/>`;
-const grd=(y,c,h=600)=>`<rect x="0" y="${y}" width="400" height="${h}" fill="${c}"/>`;
+const grd=(y,c,h=600)=>{const r=R(Math.round(y*7+c.length*13));let t='',pb='';for(let i=0;i<16;i++){const x=f1(r()*400),yy=f1(y+10+r()*230),k=(.6+r()*.8).toFixed(2);t+=`M${x},${yy}l-4,-${f1(6*k)}M${x},${yy}l0,-${f1(8*k)}M${x},${yy}l4,-${f1(6*k)}`;if(i%2)pb+=`<ellipse cx="${f1(r()*400)}" cy="${f1(y+14+r()*220)}" rx="${f1(2+r()*4)}" ry="${f1(1.2+r()*1.6)}" fill="#fff" opacity=".13"/>`}return `<rect x="0" y="${y}" width="400" height="${h}" fill="${c}"/><rect x="0" y="${y}" width="400" height="240" fill="url(#shD)"/><rect x="0" y="${y+240}" width="400" height="${Math.max(0,h-240)}" fill="#000" opacity=".32"/><rect x="0" y="${y}" width="400" height="5" fill="#fff" opacity=".12"/>`+pb+`<path d="${t}" stroke="#000" stroke-opacity=".2" stroke-width="1.5" stroke-linecap="round" fill="none"/>`};
 const vig=h=>`<rect width="400" height="${h}" fill="url(#vig)"/>`;
 const stars=(n,h,seed)=>{const r=R(seed);let o='';for(let i=0;i<n;i++)o+=`<circle cx="${f1(r()*400)}" cy="${f1(r()*h)}" r="${(r()*1.4+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;return o};
 const moon=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*2}" fill="url(#glow)" opacity=".45"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fdf6dc"/><circle cx="${x-r*.3}" cy="${y-r*.2}" r="${r*.18}" fill="#ece1bf"/><circle cx="${x+r*.35}" cy="${y+r*.3}" r="${r*.12}" fill="#ece1bf"/><circle cx="${x+r*.1}" cy="${y-r*.5}" r="${r*.08}" fill="#ece1bf"/>`;
-const sun=(x,y,r,c='#fff2b0')=>`<circle cx="${x}" cy="${y}" r="${r*3}" fill="url(#glow)" opacity=".7"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
-const ridge=(y,a,c,seed,h,step=60)=>{const r=R(seed);let d=`M-10,${h} L-10,${y}`,x=-10,py=y;while(x<410){const nx=x+step*(.6+r()*.8),ny=y-a*r();d+=` Q${f1((x+nx)/2)},${f1(Math.min(py,ny)-a*.5*r())} ${f1(nx)},${f1(ny)}`;x=nx;py=ny}return `<path d="${d} L420,${h}Z" fill="${c}"/>`};
-const mnt=(cx,b,w,ht,c,sn)=>`<path d="M${cx-w/2},${b} Q${cx-w/4},${b-ht*.55} ${cx},${b-ht} Q${cx+w/4},${b-ht*.6} ${cx+w/2},${b}Z" fill="${c}"/><path d="M${cx},${b-ht} Q${cx+w/4},${b-ht*.6} ${cx+w/2},${b} L${cx+w*.06},${b}Z" fill="#000" opacity=".2"/>`+(sn?`<path d="M${cx},${b-ht} Q${cx-w*.08},${b-ht*.82} ${cx-w*.12},${b-ht*.74} L${cx-w*.04},${b-ht*.79} L${cx+w*.02},${b-ht*.71} L${cx+w*.1},${b-ht*.77} Q${cx+w*.06},${b-ht*.87} ${cx},${b-ht}Z" fill="#fff" opacity=".9"/>`:'');
+const sun=(x,y,r,c='#fff2b0')=>`<circle cx="${x}" cy="${y}" r="${r*3}" fill="url(#glow)" opacity=".7"/><circle cx="${x}" cy="${y}" r="${f1(r*1.45)}" fill="none" stroke="${c}" stroke-width="${f1(Math.max(1.2,r*.08))}" opacity=".45"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${f1(x-r*.3)}" cy="${f1(y-r*.3)}" r="${f1(r*.35)}" fill="#fff" opacity=".6"/>`;
+const ridge=(y,a,c,seed,h,step=60)=>{const r=R(seed);let d=`M-10,${h} L-10,${y}`,x=-10,py=y;while(x<410){const nx=x+step*(.6+r()*.8),ny=y-a*r();d+=` Q${f1((x+nx)/2)},${f1(Math.min(py,ny)-a*.5*r())} ${f1(nx)},${f1(ny)}`;x=nx;py=ny}return `<path d="${d} L420,${h}Z" fill="${c}"/><path d="${d} L420,${h}Z" fill="url(#shD)"/><path d="${d}" stroke="#fff" stroke-opacity=".16" stroke-width="2" fill="none"/>`};
+const mnt=(cx,b,w,ht,c,sn)=>`<path d="M${cx-w/2},${b} Q${cx-w/4},${b-ht*.55} ${cx},${b-ht} Q${cx+w/4},${b-ht*.6} ${cx+w/2},${b}Z" fill="${c}"/><path d="M${cx-w/2},${b} Q${cx-w/4},${b-ht*.55} ${cx},${b-ht} Q${cx+w/4},${b-ht*.6} ${cx+w/2},${b}Z" fill="url(#shM)"/><path d="M${cx-w*.2},${b} Q${cx-w*.1},${b-ht*.4} ${cx-w*.02},${b-ht*.8} M${cx+w*.18},${b} Q${cx+w*.12},${b-ht*.35} ${cx+w*.04},${b-ht*.66}" stroke="#000" stroke-opacity=".12" stroke-width="3" fill="none"/><path d="M${cx},${b-ht} Q${cx+w/4},${b-ht*.6} ${cx+w/2},${b} L${cx+w*.06},${b}Z" fill="#000" opacity=".2"/>`+(sn?`<path d="M${cx},${b-ht} Q${cx-w*.08},${b-ht*.82} ${cx-w*.12},${b-ht*.74} L${cx-w*.04},${b-ht*.79} L${cx+w*.02},${b-ht*.71} L${cx+w*.1},${b-ht*.77} Q${cx+w*.06},${b-ht*.87} ${cx},${b-ht}Z" fill="#fff" opacity=".9"/>`:'');
 const trs=(x1,x2,y1,y2,n,seed,c,k=1)=>{const r=R(seed);let d='';for(let i=0;i<n;i++){const x=x1+r()*(x2-x1),y=y1+r()*(y2-y1),s=(.7+r()*.6)*k;d+=`M${f1(x)},${f1(y-16*s)}l${f1(-6*s)},${f1(16*s)}h${f1(12*s)}z`}return `<path d="${d}" fill="${c}"/>`};
 const tuf=(y1,y2,n,seed,c)=>{const r=R(seed);let d='';for(let i=0;i<n;i++){const x=f1(r()*400),y=f1(y1+r()*(y2-y1));d+=`M${x},${y}l-3,-7M${x},${y}l0,-9M${x},${y}l3,-7`}return `<path d="${d}" stroke="${c}" stroke-width="1.6" stroke-linecap="round" fill="none"/>`};
-const wat=(y,h,c,seed)=>{const r=R(seed);let d='';for(let i=0;i<34;i++){const x=r()*400,yy=y+6+r()*(h-y-6),w=8+r()*30;d+=`M${f1(x)},${f1(yy)}h${f1(w)}`}return `<rect x="0" y="${y}" width="400" height="${h-y}" fill="${c}"/><path d="${d}" stroke="#fff" stroke-width="1.5" opacity=".35" stroke-linecap="round"/>`};
-const cloud=(x,y,s,c='#fff',op=.92)=>G(x,y,s,`<g fill="${c}" opacity="${op}"><ellipse cx="4" cy="4" rx="40" ry="12" fill="#c9d6ee"/><ellipse cx="0" cy="0" rx="40" ry="14"/><ellipse cx="-16" cy="-8" rx="18" ry="14"/><ellipse cx="12" cy="-12" rx="22" ry="18"/><ellipse cx="34" cy="-2" rx="16" ry="11"/></g>`);
+const wat=(y,h,c,seed)=>{const r=R(seed);let d='';for(let i=0;i<34;i++){const x=r()*400,yy=y+6+r()*(h-y-6),w=8+r()*30;d+=`M${f1(x)},${f1(yy)}h${f1(w)}`}return `<rect x="0" y="${y}" width="400" height="${h-y}" fill="${c}"/><rect x="0" y="${y}" width="400" height="${h-y}" fill="url(#watG)"/><path d="${d}" stroke="#fff" stroke-width="1.5" opacity=".4" stroke-linecap="round"/><rect x="0" y="${y}" width="400" height="2" fill="#fff" opacity=".35"/>`};
+const cloud=(x,y,s,c='#fff',op=.92)=>G(x,y,s,`<g opacity="${op}"><ellipse cx="2" cy="6" rx="44" ry="12" fill="#b9c4dc"/><g fill="${c}"><ellipse cx="0" cy="0" rx="42" ry="13"/><ellipse cx="-20" cy="-6" rx="16" ry="12"/><ellipse cx="-4" cy="-12" rx="18" ry="16"/><ellipse cx="16" cy="-16" rx="20" ry="18"/><ellipse cx="34" cy="-4" rx="15" ry="11"/></g><path d="M-38,6 C-20,12 20,12 40,4" stroke="#8f9cbc" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/><ellipse cx="10" cy="-24" rx="10" ry="6" fill="#fff" opacity=".9"/><ellipse cx="-10" cy="-18" rx="7" ry="4" fill="#fff" opacity=".8"/></g>`);
 const smoke=(x,y)=>`<path d="M${x},${y} c-6,-10 6,-16 0,-26 c-6,-10 6,-16 0,-26" stroke="#fff" stroke-width="4" opacity=".25" fill="none" stroke-linecap="round"/>`;
 const ger=(x,y,s,lit)=>G(x,y,s,`<ellipse cx="0" cy="2" rx="50" ry="6" fill="#000" opacity=".22"/><path d="M-40,0 L-40,-28 L40,-28 L40,0Z" fill="#f1ece0"/><path d="M10,0 L10,-28 L40,-28 L40,0Z" fill="#000" opacity=".1"/><path d="M-46,-27 Q0,-58 46,-27Z" fill="#fbf8f0"/><path d="M0,-42.5 Q26,-40 46,-27 L10,-27Z" fill="#000" opacity=".08"/><path d="M-40,-14 L40,-14 M-40,-22 L40,-22" stroke="#8a6a4a" stroke-width="1.2"/><path d="M-8,0 L-8,-20 L8,-20 L8,0Z" fill="${lit?'#ffcf6a':'#c8562e'}"/>${lit?'<circle cx="0" cy="-10" r="22" fill="url(#fglow)" opacity=".7"/>':''}<path d="M-6,-42 Q0,-45 6,-42" stroke="#8a6a4a" stroke-width="2" fill="none"/>`);
 const fire=(x,y,s)=>G(x,y,s,`<circle cx="0" cy="-14" r="70" fill="url(#fglow)"/><path d="M-14,0 C-18,-16 -6,-22 -8,-40 C2,-28 6,-34 4,-50 C16,-34 20,-16 14,0Z" fill="#ff7a1a"/><path d="M-7,0 C-9,-10 -2,-14 -3,-26 C4,-18 6,-22 5,-30 C11,-20 11,-8 8,0Z" fill="#ffd34d"/><path d="M-20,2 L20,-2 M-18,-2 L18,3" stroke="#4a2e1c" stroke-width="5" stroke-linecap="round"/>`);
@@ -156,7 +173,7 @@ const rays=(cx,cy,n,c,op=.35,seed=3,w=2.5)=>{const r=R(seed);let d='';for(let i=
 const spk=(n,h,seed,c='#fff')=>{const r=R(seed);let o='';for(let i=0;i<n;i++){const x=r()*400,y=r()*h,s=r()*1+.4;o+=`<path transform="translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(2)})" d="M0,-8 Q0,0 8,0 Q0,0 0,8 Q0,0 -8,0 Q0,0 0,-8Z" fill="${c}" opacity=".85"/>`}return o};
 const bok=(n,h,seed,c='#fff')=>{const r=R(seed);let o='';for(let i=0;i<n;i++)o+=`<circle cx="${f1(r()*400)}" cy="${f1(r()*h)}" r="${f1(6+r()*22)}" fill="${c}" opacity="${(.08+r()*.18).toFixed(2)}"/>`;return o};
 const lat=(y1,y2,c,op=.35)=>{let d='';for(let x=-400;x<800;x+=22)d+=`M${x},${y1}L${x+(y2-y1)},${y2}M${x},${y2}L${x+(y2-y1)},${y1}`;return `<path d="${d}" stroke="${c}" stroke-width="3" opacity="${op}"/>`};
-const sfx=(t,x,y,sz,rot,c='#fff',st='#d8283f')=>`<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" font-family="Rubik,Arial,sans-serif" font-weight="900" font-style="italic" font-size="${sz}" fill="${c}" stroke="${st}" stroke-width="${f1(sz/7)}" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
+const sfx=(t,x,y,sz,rot,c='#fff',st='#d8283f')=>{const a=`x="${x}" y="${y}" font-family="Rubik,Arial,sans-serif" font-weight="900" font-style="italic" font-size="${sz}" paint-order="stroke" stroke-linejoin="round"`;return `<g transform="rotate(${rot} ${x} ${y})"><text ${a} transform="translate(${f1(sz/16)} ${f1(sz/11)})" fill="#000" stroke="#000" stroke-width="${f1(sz/3.4)}" opacity=".45">${t}</text><text ${a} fill="#111" stroke="#111" stroke-width="${f1(sz/3.6)}">${t}</text><text ${a} fill="${c}" stroke="${st}" stroke-width="${f1(sz/7)}">${t}</text></g>`};
 const sweat=(x,y,s=1)=>G(x,y,s,`<path d="M0,0 C-5,7 -5,12 0,12 C5,12 5,7 0,0Z" fill="#cfeeff" stroke="#5a9ac8" stroke-width="1.2"/>`);
 const bush=(x,y,s,seed)=>{const r=R(seed);let b='';for(let i=0;i<10;i++)b+=`<circle cx="${f1(r()*50-25)}" cy="${f1(-r()*30-6)}" r="3" fill="#d8283f"/>`;return G(x,y,s,`<ellipse cx="0" cy="-16" rx="34" ry="22" fill="#3f7a3a"/><ellipse cx="-12" cy="-26" rx="18" ry="14" fill="#4f9048"/>`+b)};
 const cart=(x,y,s,c,girl)=>G(x,y,s,`<ellipse cx="-24" cy="-8" rx="10" ry="6" fill="#5a4030"/><circle cx="-33" cy="-12" r="4" fill="#5a4030"/><path d="M-14,-9 L-4,-11" stroke="#5a4030" stroke-width="2"/><rect x="-4" y="-22" width="26" height="14" fill="${c}"/><path d="M-4,-22 Q9,-32 22,-22Z" fill="${c}"/><circle cx="9" cy="-6" r="6" fill="none" stroke="#3a2a1a" stroke-width="2.5"/>`+(girl?`<rect x="-9" y="-28" width="7" height="9" rx="2" fill="#d8283f"/><circle cx="-5.5" cy="-31" r="3.5" fill="#f6d2b6"/><path d="M-9,-32 q3.5,-5 7,0" fill="#1a1420"/>`:''));
@@ -207,6 +224,24 @@ return G(x,y,s,leg(11,1,dk)+leg(11,0,dk)
 +`<path d="M33,-76 C36,-92 44,-108 58,-118 C55,-110 52,-104 52,-98 C48,-100 46,-94 48,-88 C44,-90 41,-84 43,-78 C39,-80 36,-76 38,-70Z" fill="${mn}"${o}/><path d="M58,-116 C62,-112 64,-106 61,-100 C59,-104 57,-108 56,-110Z" fill="${mn}"${o}/>`
 +(rd?`<path d="M-16,-74 C-14,-82 14,-82 20,-72 L16,-60 L-14,-60Z" fill="#7a3a1e"${o}/><path d="M-15,-67 L19,-67" stroke="#d8a840" stroke-width="2.2"/><path d="M2,-60 L4,-46" stroke="#3a2418" stroke-width="1.6"/><path d="M84,-72 C54,-78 28,-82 8,-80" stroke="#3a2418" stroke-width="2" fill="none"/>`+rd:''))};
 const falcon=(x,y,s)=>G(x,y,s,`<path d="M-4,-4 C-30,-40 -70,-46 -96,-40 C-70,-30 -46,-16 -20,4Z" fill="#fff"/><path d="M4,-4 C30,-40 70,-46 96,-40 C70,-30 46,-16 20,4Z" fill="#fff"/><path d="M-60,-38 C-50,-30 -40,-22 -30,-14 M-40,-40 C-34,-30 -26,-22 -18,-12 M60,-38 C50,-30 40,-22 30,-14 M40,-40 C34,-30 26,-22 18,-12" stroke="#bccbe0" stroke-width="2" fill="none"/><ellipse cx="0" cy="4" rx="12" ry="22" fill="#fff"/><path d="M-10,22 L0,34 L10,22Z" fill="#fff"/><circle cx="0" cy="-20" r="10" fill="#fff"/><path d="M-4,-18 L0,-10 L4,-18Z" fill="#f0b23a"/><circle cx="-4" cy="-22" r="1.8" fill="#222"/><circle cx="4" cy="-22" r="1.8" fill="#222"/><path d="M-8,24 L-12,42 M8,24 L12,42" stroke="#f0b23a" stroke-width="3" stroke-linecap="round"/>`);
+const IK='#1d1216';
+const fth=(bx,by,ang,len,w,fill,sw)=>{const a=ang*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx,mx=bx+dx*len*.55,my=by+dy*len*.55,tx=bx+dx*len,ty=by+dy*len;return `<path d="M${f1(bx)},${f1(by)} Q${f1(mx+px*w)},${f1(my+py*w)} ${f1(tx)},${f1(ty)} Q${f1(mx-px*w*.7)},${f1(my-py*w*.7)} ${f1(bx)},${f1(by)}Z" fill="${fill}" stroke="${IK}" stroke-width="${sw}" stroke-linejoin="round"/><path d="M${f1(bx+dx*4)},${f1(by+dy*4)} L${f1(bx+dx*len*.85)},${f1(by+dy*len*.85)}" stroke="#8d9ab0" stroke-width="${f1(sw*.6)}" opacity=".7"/>`};
+const fwing=(sw,up)=>{let o='';const lift=up||0;
+ for(let i=0;i<6;i++){const t=i/5;o+=fth(14+t*44,-6-t*30,62-t*30-lift*.5,26+t*8,6.5,i%2?'#eef2f8':'#e2e8f2',sw)}
+ const pr=[[-38,46],[-28,50],[-17,50],[-6,46],[5,40],[15,34]];
+ pr.forEach(([a,l],i)=>{const t=i/5;o+=fth(54+t*8,-56+t*18,a-lift,l,11,i%2?'#fff':'#f3f6fb',sw)});
+ o+=`<path d="M4,-16 C20,-38 44,-56 66,-58 C72,-48 64,-32 50,-22 C36,-12 22,-4 8,2Z" fill="#fff" stroke="${IK}" stroke-width="${sw}" stroke-linejoin="round"/><path d="M14,-14 q8,-4 14,-12 M24,-10 q8,-4 14,-12 M34,-6 q8,-4 14,-12 M44,-30 q6,-4 10,-12" stroke="#9aa8bc" stroke-width="${f1(sw*.8)}" fill="none" stroke-linecap="round"/>`;
+ return o};
+const falconX=(x,y,s,o={})=>{const sw=f1(1.3/Math.sqrt(s)*1.2);const W=fwing(sw,o.up);
+ let tail='';for(let i=0;i<5;i++)tail+=fth(0,22,74+i*8,30,6,i%2?'#e8edf5':'#fff',sw);
+ const legs=(o.feet||[[-7,40],[7,40]]).map(([fx,fy],k)=>{const sx=k?7:-7,lp=`M${sx},22 C${sx*1.6},${f1(22+(fy-22)*.45)} ${f1(fx*.8)},${f1(fy-12)} ${fx},${fy-3}`;return `<path d="${lp}" stroke="${IK}" stroke-width="7.4" fill="none" stroke-linecap="round"/><path d="${lp}" stroke="#f0b12e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${fx-6},${fy-3} q-3,6 1,10 M${fx},${fy-1} q0,7 3,10 M${fx+6},${fy-3} q3,6 -1,10" stroke="${IK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}).join('');
+ const body=`<path d="M0,-34 C15,-34 19,-14 17,6 C15,22 8,30 0,32 C-8,30 -15,22 -17,6 C-19,-14 -15,-34 0,-34Z" fill="#fff" stroke="${IK}" stroke-width="${sw}"/><path d="M6,-26 C14,-18 15,0 12,16 C9,24 4,28 0,30 C6,20 9,4 6,-26Z" fill="#dde4ef"/>`+[[-6,-14],[4,-12],[-2,-4],[8,-2],[-8,4],[2,8],[-4,16],[6,16]].map(([a,b])=>`<path d="M${a-2.5},${b} l2.5,2.5 l2.5,-2.5" stroke="#6c7a92" stroke-width="1.3" fill="none" stroke-linecap="round"/>`).join('');
+ const head=`<path d="M-12,-36 C-12,-50 12,-50 12,-36 C12,-28 6,-24 0,-24 C-6,-24 -12,-28 -12,-36Z" fill="#fff" stroke="${IK}" stroke-width="${sw}"/><path d="M-8,-34 q-2,6 1,10 M8,-34 q2,6 -1,10" stroke="#4a5266" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-38" r="3.3" fill="#f3c03a" stroke="${IK}" stroke-width="1"/><circle cx="5" cy="-38" r="3.3" fill="#f3c03a" stroke="${IK}" stroke-width="1"/><circle cx="-4.6" cy="-38" r="2" fill="#111"/><circle cx="5.4" cy="-38" r="2" fill="#111"/><circle cx="-4" cy="-38.8" r=".7" fill="#fff"/><circle cx="6" cy="-38.8" r=".7" fill="#fff"/><path d="M-10,-43 L-2,-40 M10,-43 L2,-40" stroke="${IK}" stroke-width="2" stroke-linecap="round"/><path d="M-3.2,-34 Q0,-36 3.2,-34 Q2.6,-29 0,-26 Q-0.6,-29 -3.2,-34Z" fill="#f2b632" stroke="${IK}" stroke-width="1"/><path d="M0,-26 q1.6,-1 1,-3" stroke="#222" stroke-width="1.2" fill="none"/>`;
+ return G(x,y,s,tail+W+`<g transform="scale(-1 1)">${W}</g>`+legs+body+head);
+};
+const orbSun=(x,y,r)=>{let ry='';for(let i=0;i<16;i++){const a=i/16*Math.PI*2,l=i%2?r*1.45:r*1.8,w=.13;ry+=`M${f1(x+Math.cos(a-w)*r*.95)},${f1(y+Math.sin(a-w)*r*.95)} Q${f1(x+Math.cos(a-.05)*l*.86)},${f1(y+Math.sin(a-.05)*l*.86)} ${f1(x+Math.cos(a)*l)},${f1(y+Math.sin(a)*l)} Q${f1(x+Math.cos(a+.05)*l*.86)},${f1(y+Math.sin(a+.05)*l*.86)} ${f1(x+Math.cos(a+w)*r*.95)},${f1(y+Math.sin(a+w)*r*.95)}Z`}
+ return `<circle cx="${x}" cy="${y}" r="${f1(r*3.2)}" fill="url(#fglow)" opacity=".75"/><circle cx="${x}" cy="${y}" r="${f1(r*2.2)}" fill="url(#glow)" opacity=".8"/><path d="${ry}" fill="#f39420" stroke="${IK}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#sunG)" stroke="${IK}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${f1(r*.72)}" fill="none" stroke="#ffb02a" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="${f1(x-r*.32)}" cy="${f1(y-r*.34)}" r="${f1(r*.22)}" fill="#fff" opacity=".85"/>`};
+const orbMoon=(x,y,r)=>{const c=Math.cos(1.2),n=Math.sin(1.2),ax=f1(x+r*c),ay1=f1(y-r*n),ay2=f1(y+r*n);return `<circle cx="${x}" cy="${y}" r="${f1(r*2.6)}" fill="url(#mglow)"/><path d="M${ax},${ay1} A${r},${r} 0 1,0 ${ax},${ay2} A${f1(r*1.25)},${f1(r*1.25)} 0 0,1 ${ax},${ay1}Z" fill="url(#moonG)" stroke="${IK}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${f1(x-r*.6)}" cy="${f1(y-r*.05)}" r="${f1(r*.13)}" fill="#c3cde2" stroke="#8d9ab0" stroke-width=".8"/><circle cx="${f1(x-r*.38)}" cy="${f1(y+r*.55)}" r="${f1(r*.1)}" fill="#c3cde2" stroke="#8d9ab0" stroke-width=".8"/><circle cx="${f1(x-r*.42)}" cy="${f1(y-r*.6)}" r="${f1(r*.08)}" fill="#c3cde2"/>`+[[1.2,-1,.9],[1.5,.1,.6],[1.1,1,.7]].map(([a,b,k])=>`<path transform="translate(${f1(x+a*r)} ${f1(y+b*r)}) scale(${k})" d="M0,-6 Q0,0 6,0 Q0,0 0,6 Q0,0 -6,0 Q0,0 0,-6Z" fill="#fff"/>`).join('')};
 const toono=(cx,cy,r,h)=>{let d='';for(let i=0;i<30;i++){const a=i/30*Math.PI*2;d+=`M${f1(cx+Math.cos(a)*r)},${f1(cy+Math.sin(a)*r*.5)}L${f1(cx+Math.cos(a)*700)},${f1(cy+Math.sin(a)*350)}`}return `<rect width="400" height="${h}" fill="url(#kI)"/><path d="${d}" stroke="#d9823a" stroke-width="4"/><ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.5}" fill="#fff6d2"/><ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.5}" fill="none" stroke="#a0521f" stroke-width="6"/><path d="M${cx-r},${cy}L${cx+r},${cy}M${cx},${cy-r*.5}L${cx},${cy+r*.5}" stroke="#a0521f" stroke-width="3"/><path d="M${cx-r*.8},${cy} L${cx+r*.8},${cy} L${cx+r*2.6},${h} L${cx-r*2.6},${h}Z" fill="url(#beam)"/>`};
 
 /* ---------- characters ---------- */
@@ -276,7 +311,7 @@ function head(c,e='calm'){
   if(st=='braids'||st=='old'){const hc=st=='old'?'#dcdcdc':h;f+=`<path d="M-30,-6 C-34,-42 34,-42 30,-6 C26,-24 14,-30 0,-31 C-14,-30 -26,-24 -30,-6Z" fill="${hc}"${OL}/><path d="M-16,-36 Q0,-41 16,-36" stroke="#fff" opacity=".22" stroke-width="2.5" fill="none"/>`;if(st=='braids')f+=`<path d="M-7,-32 C-10,-20 -5,-12 0,-8 C5,-12 10,-20 7,-32Z" fill="${h}"${OL}/><path d="M-29,-2 C-42,4 -44,26 -34,30 C-28,32 -26,24 -29,18 M29,-2 C42,4 44,26 34,30 C28,32 26,24 29,18" stroke="${h}" stroke-width="7" fill="none" stroke-linecap="round"/>`}
   if(st=='kid') f+=`<path d="M-31,-2 C-38,-46 38,-46 31,-2 L27,-16 L21,-6 L16,-22 L9,-8 L3,-24 L-3,-8 L-10,-22 L-15,-6 L-21,-20 L-26,-8Z" fill="${h}"${OL}/><path d="M-29,0 C-38,6 -38,20 -31,22 M29,0 C38,6 38,20 31,22" stroke="${h}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-14,-36 Q0,-42 14,-36" stroke="#fff" opacity=".2" stroke-width="3" fill="none"/>`;
   f+=brows(c,e);
-  if(c.hat=='fur') f+=`<path d="M-31,-22 C-30,-46 -14,-62 0,-66 C14,-62 30,-46 31,-22Z" fill="${c.hatc}"${OL}/><path d="M-20,-44 C-14,-54 -8,-58 -2,-60" stroke="#fff" opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0,-66 C14,-62 30,-46 31,-22 L14,-22 C16,-40 10,-56 0,-66Z" fill="#000" opacity=".2"/><path d="M-38,-24 C-40,-40 40,-40 38,-24 C38,-14 -38,-14 -38,-24Z" fill="#7a5233"${OL}/><path d="M-30,-26 l3,-6 M-18,-28 l2,-7 M-4,-29 l1,-7 M10,-29 l-1,-7 M24,-27 l-2,-7" stroke="#a37a52" stroke-width="2"/><circle cx="0" cy="-68" r="4" fill="#d8283f"/>`;
+  if(c.hat=='fur') f+=`<path d="M-31,-22 C-30,-46 -14,-62 0,-66 C14,-62 30,-46 31,-22Z" fill="${c.hatc}"${OL}/><path d="M-20,-44 C-14,-54 -8,-58 -2,-60" stroke="#fff" opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0,-66 C14,-62 30,-46 31,-22 L14,-22 C16,-40 10,-56 0,-66Z" fill="#000" opacity=".2"/><path d="M-38,-24 C-40,-40 40,-40 38,-24 C38,-14 -38,-14 -38,-24Z" fill="#7a5233"${OL}/><path d="M-30,-26 l3,-6 M-18,-28 l2,-7 M-4,-29 l1,-7 M10,-29 l-1,-7 M24,-27 l-2,-7" stroke="#a37a52" stroke-width="2"/><path d="M-34,-22 l2,-5 M-24,-21 l1,-6 M-11,-20 l1,-6 M3,-20 l0,-6 M17,-21 l-1,-6 M30,-22 l-2,-5" stroke="#4e321e" stroke-width="1.6"/><path d="M-36,-20 C-20,-15 20,-15 36,-20" stroke="#000" stroke-opacity=".25" stroke-width="3" fill="none"/><circle cx="0" cy="-68" r="4" fill="#d8283f"/>`;
   if(c.hat=='bogtag'){const hc=c.hatc,hd=mix(hc,'#1d1216',.4),gd='#e8b840';f+=`<path d="M-33,-16 C-36,4 -38,26 -36,46 L-32,40 L-29,48 L-26,40 L-25,6 C-26,-4 -27,-10 -27,-16Z M33,-16 C36,4 38,26 36,46 L32,40 L29,48 L26,40 L25,6 C26,-4 27,-10 27,-16Z" fill="${hc}"${OL}/><path d="M-34,-4 L-26,-4 M34,-4 L26,-4" stroke="${gd}" stroke-width="2.5"/><g transform="rotate(-4 0 -30)"><path d="M-10,-40 L-9,-110 L9,-110 L10,-40Z" fill="${hc}"${OL}/><path d="M3,-40 L10,-40 L9,-110 L4,-110Z" fill="#000" opacity=".22"/><path d="M-5,-44 L-4,-106" stroke="#fff" opacity=".22" stroke-width="2.5"/><path d="M-8,-114 C-9,-128 -16,-140 -19,-150 L19,-150 C16,-140 9,-128 8,-114Z" fill="${hc}"${OL}/><rect x="-15" y="-117" width="30" height="6" rx="2" fill="${gd}"${OL}/><circle cx="0" cy="-133" r="6" fill="${gd}"${OL}/><circle cx="0" cy="-133" r="2.2" fill="#d8283f"/><path d="M-19,-150 L-25,-190 L25,-190 L19,-150Z" fill="${hd}"${OL}/><path d="M-19,-152 L19,-152" stroke="${gd}" stroke-width="3"/><path d="M-25,-190 L25,-190" stroke="${gd}" stroke-width="3"/><path d="M19,-150 L22,-160 L25,-144 Z" fill="${hd}"${OL}/><path d="M-8,-160 L-10,-182 M2,-160 L1,-184" stroke="#fff" opacity=".18" stroke-width="2"/></g><path d="M-32,-14 C-35,-44 35,-44 32,-14 C20,-20 -20,-20 -32,-14Z" fill="${hd}"${OL}/><path d="M-32,-16 C-20,-22 20,-22 32,-16 L32,-10 C20,-16 -20,-16 -32,-10Z" fill="${gd}"${OL}/><g fill="#d8283f"><circle cx="-18" cy="-15" r="1.8"/><circle cx="0" cy="-17" r="1.8"/><circle cx="18" cy="-15" r="1.8"/></g>`}
   return [bk,f];
 }
@@ -288,7 +323,7 @@ function bust(c,x,y,s,e='calm',o={}){
 function fig(c,x,y,s,e='calm',o={}){
   const [bk,fr]=head(c,e),d=c.deel,t=c.trim,hs=o.kid?.74:.62;
   const arm=`<path d="M-36,-162 C-54,-146 -60,-116 -56,-90 L-42,-88 C-44,-112 -40,-136 -28,-152Z" fill="${d}"${OL}/><path d="M-57,-94 L-41,-92" stroke="${t}" stroke-width="5"/><circle cx="-49" cy="-84" r="7" fill="${c.skin}"${OL}/>`;
-  const body=`<path d="M-30,-30 L-30,0 L-6,0 L-6,-30Z M30,-30 L30,0 L6,0 L6,-30Z" fill="#3a2418"/><path d="M-30,0 q-7,0 -9,-7 M30,0 q7,0 9,-7" stroke="#3a2418" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-20,-170 C-38,-162 -44,-136 -44,-110 L-54,-24 L54,-24 L44,-110 C44,-136 38,-162 20,-170Z" fill="${d}"${OL}/><path d="M-52,-30 L52,-30" stroke="${t}" stroke-width="6"/><path d="M10,-168 C34,-160 42,-136 42,-110 L52,-24 L24,-24 L26,-110 C26,-140 20,-158 10,-168Z" fill="#000" opacity=".15"/><path d="M14,-170 C4,-150 -16,-136 -40,-128 M-30,-128 L-38,-24" stroke="${t}" stroke-width="5" fill="none"/><rect x="-45" y="-114" width="90" height="11" fill="${o.belt||'#e8b23a'}"${OL}/><path d="M-30,-103 l-6,18 M-24,-103 l2,18" stroke="${o.belt||'#e8b23a'}" stroke-width="5" stroke-linecap="round"/>`+arm+`<g transform="scale(-1 1)">${arm}</g>`;
+  const bt=`<path d="M-31,-34 L-7,-34 L-6,-2 L-30,-2 C-36,-2 -41,-6 -42,-12 C-37,-9 -33,-9 -31,-13Z" fill="#4a2c1c"${OL}/><path d="M-26,-30 L-25,-8" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/><path d="M-36,0 L-6,0" stroke="#1a0f0a" stroke-width="3" stroke-linecap="round"/><path d="M-30,-20 L-8,-20" stroke="#c9a24a" stroke-width="2" opacity=".7"/>`;const body=bt+`<g transform="scale(-1 1)">${bt}</g>`+`<path d="M-20,-170 C-38,-162 -44,-136 -44,-110 L-54,-24 L54,-24 L44,-110 C44,-136 38,-162 20,-170Z" fill="${d}"${OL}/><path d="M-52,-30 L52,-30" stroke="${t}" stroke-width="6"/><path d="M10,-168 C34,-160 42,-136 42,-110 L52,-24 L24,-24 L26,-110 C26,-140 20,-158 10,-168Z" fill="#000" opacity=".15"/><path d="M14,-170 C4,-150 -16,-136 -40,-128 M-30,-128 L-38,-24" stroke="${t}" stroke-width="5" fill="none"/><rect x="-45" y="-114" width="90" height="11" fill="${o.belt||'#e8b23a'}"${OL}/><path d="M-30,-103 l-6,18 M-24,-103 l2,18" stroke="${o.belt||'#e8b23a'}" stroke-width="5" stroke-linecap="round"/>`+arm+`<g transform="scale(-1 1)">${arm}</g>`;
   return G(x,y,s,G(0,-200,hs,bk)+body+G(0,-200,hs,fr)+(o.hold||''),o.f);
 }
 const P={
@@ -385,7 +420,7 @@ const OLD=[
   [['n',3,3,66,'Тэмүжинийг есөн настай болоход Есүхэй түүнийг дагуулан, эхийнх нь төрөл Олхонуд аймагт бэр гуйхаар мордов.']]],
  [320,()=>sky('Y',320)+cloud(330,40,.7)+ridge(212,25,'#8aa8c8',81,320)+grd(242,'#86b064')+tuf(250,318,40,82,'#5f8f45')+bust(P.dei,104,202,1.05,'happy'),
   [['s',37,3,60,'Есүхэй худ аа, хаашаа явж байна?','bl'],['s',37,24,60,'Өнөө шөнө нэгэн зүүд зүүдлэв. Цагаан шонхор нар, сар хоёрыг атгаж нисээд, гар дээр минь буулаа!','bl']]],
- [280,()=>sky('G',280)+rays(200,130,48,'#fff',.55)+cloud(60,230,1,'#fff',.8)+cloud(330,240,.9,'#fff',.8)+falcon(200,126,1.4)+sun(184,192,10,'#ffcf4a')+`<path d="M216,182 a10,10 0 1,0 8,16 a8,8 0 1,1 -8,-16Z" fill="#fdf2c4"/>`,
+ [280,()=>sky('N',280)+stars(60,280,77)+`<circle cx="200" cy="118" r="190" fill="url(#fglow)" opacity=".55"/>`+rays(200,118,64,'#ffd77a',.28,78,2)+cloud(40,250,1.1,'#fff',.55)+cloud(360,256,1,'#fff',.55)+cloud(200,286,1.4,'#fff',.4)+spk(9,280,79,'#fff6c8')+orbSun(153,226,22)+orbMoon(250,228,24)+falconX(200,128,1.55,{feet:[[-30,50],[30,50]]}),
   [['n',3,3,40,'Дэй сэцэний зүүд']]],
  [320,()=>flat('#3a1410',320)+rays(200,170,60,'#ff7a2a',.35)+`<circle cx="200" cy="170" r="140" fill="url(#fglow)" opacity=".5"/>`+bust(P.tem,200,188,1.3,'fierce'),
   [['s',3,3,64,'Таны хүү нүдэндээ галтай, нүүрэндээ гэрэлтэй хүү байна.','br']]],
@@ -463,7 +498,7 @@ const OLD=[
 
 /* ---------- chapters ---------- */
 const foc=(cx,cy,n=80,seed=7,r0=110)=>{const r=R(seed);let d='';for(let i=0;i<n;i++){const a=i/n*Math.PI*2+r()*.05,w=.006+r()*.012,r1=r0*(.8+r()*.6);d+=`M${f1(cx+Math.cos(a)*r1)},${f1(cy+Math.sin(a)*r1*.8)}L${f1(cx+Math.cos(a-w)*900)},${f1(cy+Math.sin(a-w)*900)}L${f1(cx+Math.cos(a+w)*900)},${f1(cy+Math.sin(a+w)*900)}Z`}return `<path d="${d}" fill="#111"/>`};
-const spdH=(y1,y2,n,seed)=>{const r=R(seed);let d='';for(let i=0;i<n;i++){const y=y1+r()*(y2-y1),x=r()*300,w=40+r()*120;d+=`M${f1(x)},${f1(y)}h${f1(w)}`}return `<path d="${d}" stroke="#111" stroke-width="1.4" opacity=".32"/>`};
+const spdH=(y1,y2,n,seed)=>{const r=R(seed);let d='';for(let i=0;i<n;i++){const y=y1+r()*(y2-y1),x=r()*300,w=40+r()*120,t=.6+r()*1.2;d+=`M${f1(x)},${f1(y)}L${f1(x+w)},${f1(y-t)}L${f1(x+w*1.08)},${f1(y)}L${f1(x+w)},${f1(y+t)}Z`}return `<path d="${d}" fill="#111" opacity=".38"/>`};
 const fish=(x,y,s)=>G(x,y,s,`<path d="M-30,0 C-16,-16 16,-16 26,0 C16,16 -16,16 -30,0Z" fill="#cfe0f0" stroke="#1d1216" stroke-width="2"/><path d="M24,0 L42,-12 L38,0 L42,12Z" fill="#cfe0f0" stroke="#1d1216" stroke-width="2"/><circle cx="-18" cy="-3" r="3" fill="#1d1216"/>`);
 const btree=(x,y,s)=>G(x,y,s,`<path d="M-14,0 L-10,-120 L10,-120 L14,0Z" fill="#5a3a1a" stroke="#1d1216" stroke-width="2"/><path d="M0,-100 L-40,-150 M0,-110 L44,-156" stroke="#5a3a1a" stroke-width="8"/>`+[[-60,-160,46],[60,-160,46],[0,-190,56],[-30,-220,40],[34,-226,40],[0,-140,40]].map(([cx,cy,r])=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#3f7a3a" stroke="#1d1216" stroke-width="2"/>`).join(''));
 const chain=(names,y0,y1)=>{const st=(y1-y0)/(names.length-1),X=i=>i%2?250:150;let l='',b='';names.forEach((n,i)=>{const y=y0+i*st;if(i)l+=`<path d="M${X(i-1)},${f1(y-st)} L${X(i)},${f1(y)}" stroke="#1d1216" stroke-width="2.5"/>`;b+=`<rect x="${X(i)-88}" y="${f1(y-17)}" width="176" height="34" rx="17" fill="#fff" stroke="#1d1216" stroke-width="2.5"/><text x="${X(i)}" y="${f1(y+6)}" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="700" font-size="16" fill="#111">${n}</text>`});return l+b};
@@ -613,7 +648,7 @@ const CH0=[
  '/',
  [320,()=>sky('I',320)+lat(0,320,'#5a3a24',.2)+bust(orb,80,206,.85,'calm')+bust(sokh,170,214,.8,'calm')+bust(P.hoe,316,200,1,'angry',{f:1}),
   [['s',3,3,42,'Чамайг дуудах ёс алга!','bc'],['s',50,3,47,'Есүхэй үхсэн гэж хүртээл өгөхгүй юу?','bc'],['n',3,88,62,'Тахилгаас Өэлүнийг хоцроов.']]],
- [380,()=>sky('S',380)+ridge(220,25,'#5a3a6a',441,380)+grd(260,'#3a2a2a')+[0,1,2,3,4].map(i=>horse(170+i*48,286+(i%2)*10,.48,'#1d1328',rider('#1d1328',1))).join('')+`<g transform="translate(70 352) rotate(-78)">${fig(chark,0,0,.42,'shock')}</g><path d="M40,262 L118,334" stroke="#5a3a1a" stroke-width="4"/>`,
+ [380,()=>sky('S',380)+ridge(220,25,'#5a3a6a',441,380)+grd(260,'#3a2a2a')+[0,1,2,3,4].map(i=>horse(250+i*34,270+(i%2)*6,.32,'#1d1328',rider('#1d1328',1))).join('')+hoof(220,282,400,276,7)+`<ellipse cx="150" cy="326" rx="96" ry="10" fill="#000" opacity=".35"/>`+`<g transform="translate(214 306) rotate(-90)">${fig(chark,0,0,.44,'strain')}</g>`+`<path d="M160,300 L232,196" stroke="#1d1216" stroke-width="7" stroke-linecap="round"/><path d="M160,300 L232,196" stroke="#7a5230" stroke-width="4.4" stroke-linecap="round"/><path d="M156,306 L170,296 L160,300Z" fill="#dfe6ee" stroke="#1d1216" stroke-width="1.6"/><path d="M168,290 l-10,4 M171,286 l-4,10 M166,292 l-12,-2" stroke="#d8283f" stroke-width="3.2" stroke-linecap="round"/><path d="M150,312 q8,6 18,2" stroke="#8a1020" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M132,262 l-8,-14 M150,256 l0,-16 M176,262 l8,-14 M118,280 l-14,-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`,
   [['n',3,3,60,'Тайчууд Өэлүн эхийг орхин нүүв.'],['s',40,22,56,'Гүн ус ширгэв, гялгар чулуу хагарав!','bc'],['n',3,88,60,'Хориглосон Чирха өвгөнийг жадалжээ.']]],
  [300,()=>flat('#2a1a1a',300)+lat(0,300,'#4a3a2a',.3)+bust(chark,110,214,.9,'sad')+bust(P.tem,290,196,1,'sad',{f:1})+`<path d="M276,212 q-3,14 0,24 M304,212 q3,14 0,24" stroke="#9cc4ff" stroke-width="3" fill="none"/>`,
   [['n',3,3,52,'Тэмүжин уйлан гарав.']]],
@@ -807,7 +842,7 @@ CH0.push(
  '/',
  [420,()=>sky('R',420)+haze(220,200,'#5a3a2a',.4)+grd(300,'#6a5a3a')+spdH(140,320,34,606)+horse(110,350,1,'#5a3a24',rideC(temK,'bow')+BAN,1)+horse(40,390,.75,'#3a2a24',rideC(jelm,'spear'),1)+flipG(300,horse(0,340,.95,'#2a2a2a',rideC(jam,'shield'),1))+flipG(370,horse(0,390,.7,'#4a3a3a',rideC(merk,'sword'),1))+arr(150,150,10,120)+arr(250,110,170,120)+arr(170,200,-6,100)+sfx('ДҮН!',150,70,54,-8),
   [['n',3,3,50,'Даланбалжудад хоёр анд тулалдав.']]],
- [280,()=>sky('S',280)+mnt(80,280,220,220,'#5a4a5a')+mnt(330,280,220,230,'#4a3a4a')+wat(250,280,'#3a5a7a',607)+army(236,5,608,temY,'#3a2a24'),
+ [280,()=>sky('S',280)+mnt(80,280,220,220,'#5a4a5a')+mnt(330,280,220,230,'#4a3a4a')+wat(250,280,'#3a5a7a',607)+army(236,5,608,temK,'#3a2a24'),
   [['n',3,3,70,'Жамуха түрж, Чингис Онон мөрний Зээрэн хавчилд хоргодов.']]],
  '/',
  [320,()=>sky('P',320)+haze(0,320,'#2a0a0a',.35)+grd(250,'#2a1a1a')+pot(80,280,.9)+pot(200,290,1)+pot(320,280,.9)+bust(jam,200,140,.75,'angry'),
@@ -822,7 +857,7 @@ CH0.push(
  '/',
  [320,()=>sky('D',320)+grd(240,'#a89a6a')+bust(ongg,200,180,.9,'calm')+horse(80,300,.6,'#5a3a24',rideC(temK),1)+flipG(320,horse(0,300,.6,'#2a2a3a',rideC(ong),1)),
   [['n',3,3,92,'Алтан хааны Вангин чансан Татаарыг дайлахад Чингис, Тоорил хан туслахаар мордов.']]],
- [360,()=>sky('R',360)+grd(270,'#7a6a4a')+spdH(120,300,30,611)+horse(130,320,.9,'#c98a3a',rideC(temK,'bow')+BAN,1)+flipG(330,horse(0,330,.7,'#3a3a3a',rideC(P.tat,'spear'),1))+flipG(380,horse(0,360,.5,'#4a3a3a',rideC(P.tat2,'shield'),1))+arr(180,160,5,120)+sfx('ХҮҮ!',250,70,44,10),
+ [360,()=>sky('R',360)+grd(270,'#7a6a4a')+spdH(120,300,30,611)+horse(130,320,.9,'#5a3a24',rideC(temK,'bow')+BAN,1)+flipG(330,horse(0,330,.7,'#3a3a3a',rideC(P.tat,'spear'),1))+flipG(380,horse(0,360,.5,'#4a3a3a',rideC(P.tat2,'shield'),1))+arr(180,160,5,120)+sfx('ХҮҮ!',250,70,44,10),
   [['n',3,3,70,'Улз мөрөнд Татаарын Мэгүжин-сүүлтийг бут цохив.']]],
  [300,()=>sky('G',300)+rays(200,150,50,'#fff',.5)+bust(temK,120,190,.85,'happy')+bust(ong,290,190,.85,'happy',{f:1}),
   [['n',3,3,92,'Вангин чансан Чингист Жаутхури, Тоорилд Ван гэх цол өгөв. Түүнээс хойш Ван хан хэмээв.']]],
@@ -866,7 +901,7 @@ CH0.push(
   [['n',3,3,70,'Зургаадайг Зэв хэмээн нэрлэж, Чингис дэргэдээ байлгав.']]]
 ]},
 {id:'ch17',t:'Татаарыг дарсан нь',d:'Тайчууд мөхсөн нь, Наяа, Татаарын дайн, Есүй, Есүгэн хатад. §148–157',cv:4,ps:[
- [300,()=>sky('S',300)+grd(220,'#6a7a4a')+army(250,8,622,temY,'#5a3a24'),
+ [300,()=>sky('S',300)+grd(220,'#6a7a4a')+army(250,8,622,temK,'#5a3a24'),
   [['n',3,3,84,'Чингис Тайчуудыг мөхөөж, тэдний үр сад хүртэл устгав.']]],
  [320,()=>sky('Y',320)+grd(240,'#86b064')+cart(220,290,2.4,'#8a5a35')+bust(P.tat,220,190,.55,'shock')+bust(shirg,90,240,.7,'calm')+bust(naya,340,240,.7,'worry',{f:1}),
   [['n',3,3,60,'Ширгүэтү өвгөн хөвгүүдтэйгээ Таргудайг барьж явав.'],['s',3,74,54,'Эзнээ барьж очвол Чингис биднийг итгэхгүй!','tr']]],
@@ -878,7 +913,7 @@ CH0.push(
  '/',
  [340,()=>sky('R',340)+foc(200,180,90,623,110)+bust(temK,200,200,1.05,'fierce'),
   [['s',3,3,60,'Олз бүү хураа! Дайсныг дарсны дараа хуваая!','bl'],['n',3,86,70,'Татаартай байлдахын өмнө Чингис зарлиг буулгав.']]],
- [400,()=>sky('R',400)+haze(200,200,'#5a3a2a',.35)+grd(300,'#6a5a3a')+spdH(140,330,34,624)+horse(110,350,1,'#c98a3a',rideC(temK,'bow')+BAN,1)+horse(40,390,.7,'#3a2a24',rideC(muk,'spear'),1)+flipG(310,horse(0,330,.8,'#3a3a3a',rideC(P.tat,'shield'),1))+flipG(380,horse(0,380,.6,'#4a3a3a',rideC(P.tat2,'sword'),1))+arr(170,170,6,130)+sfx('ДАЙР!',240,90,46,8),
+ [400,()=>sky('R',400)+haze(200,200,'#5a3a2a',.35)+grd(300,'#6a5a3a')+spdH(140,330,34,624)+horse(110,350,1,'#5a3a24',rideC(temK,'bow')+BAN,1)+horse(40,390,.7,'#3a2a24',rideC(muk,'spear'),1)+flipG(310,horse(0,330,.8,'#3a3a3a',rideC(P.tat,'shield'),1))+flipG(380,horse(0,380,.6,'#4a3a3a',rideC(P.tat2,'sword'),1))+arr(170,170,6,130)+sfx('ДАЙР!',240,90,46,8),
   [['n',3,3,60,'Далан нэмүргэст Татаарыг бут цохив.']]],
  '/',
  [300,()=>sky('S',300)+bust(altan,80,200,.7,'shock')+bust(khuch,200,190,.7,'shock')+bust(jebe,330,200,.7,'fierce',{f:1}),
@@ -900,7 +935,7 @@ const seng={skin:'#e6bc98',hair:'#1a130e',style:'braids',hat:'fur',hatc:'#2a1a3a
 const badai={...bekt,deel:'#6a5a3a'},kishl={...bekt,deel:'#4a6a5a',hair:'#2a1a10'};
 const borog={...jelm,deel:'#5a3a5a'},chila={...naya,deel:'#3a6a6a'};
 const jurch={...jebe,hatc:'#3a2a1a',deel:'#6a2a1a',must:1},khuyil={...jebe,hatc:'#1a2a3a',deel:'#2a4a6a'};
-const oged={...P.khas,style:'braids',deel:'#2a6a8a',trim:'#f0d070'};
+const oged={...P.khas,style:'braids',hat:'fur',hatc:'#1f4a66',deel:'#2a6a8a',trim:'#f0d070'};
 const buq={...P.tat,hatc:'#2a3a2a',deel:'#2a3a2a'};
 const hill=(y,c,h)=>`<path d="M-10,${h} L-10,${y} C80,${y-40} 160,${y-60} 220,${y-40} C300,${y-14} 360,${y-30} 410,${y-10} L410,${h}Z" fill="${c}"/>`;
 const lake=(y,h)=>`<path d="M-10,${y} C100,${y-10} 300,${y-10} 410,${y} L410,${h} L-10,${h}Z" fill="#6a6a4a"/><path d="M40,${y+14} h80 M200,${y+24} h120 M90,${y+40} h70" stroke="#fff" stroke-width="1.5" opacity=".3"/>`;
@@ -926,7 +961,7 @@ CH0.push(
  [300,()=>sky('I',300)+lat(0,300,'#5a3a24',.2)+bust(ong,200,190,.95,'sad'),
   [['s',3,3,72,'Хүүг минь бүү муул. Тэнгэр биднийг өршөөхгүй!','bc'],['n',3,86,70,'Ван хан эхлээд эсэргүүцсэн ч эцэст нь зөвшөөрөв.']]],
  '/',
- [320,()=>sky('Y',320)+grd(230,'#86b064')+horse(130,290,.8,'#efe6d4',rideC(temK),1)+bust(mong,300,220,.8,'worry',{f:1}),
+ [320,()=>sky('Y',320)+grd(230,'#86b064')+horse(130,290,.8,'#5a3a24',rideC(temK),1)+bust(mong,300,220,.8,'worry',{f:1}),
   [['n',3,3,70,'Сүй тавих найр гэж урьж Чингисийг барих санаатай байв.'],['s',3,74,54,'Хүү минь, бүү оч! Энэ бол заль!','tr']]],
  [300,()=>sky('N',300)+stars(40,150,704)+grd(200,'#141a2e')+ger(310,230,.9,1)+bust(badai,90,220,.75,'shock')+bust(kishl,200,230,.75,'shock'),
   [['n',3,3,70,'Их-Чэрэний адуучин Бадай, Хишилиг хоёр эзнийхээ яриаг сонсов.'],['s',3,74,54,'Маргааш үүрээр Тэмүжинийг барина гэнэ!','tl']]],
@@ -934,7 +969,7 @@ CH0.push(
   [['n',3,3,76,'Тэд шөнөжин давхиж Чингист мэдээ хүргэв.']]]
 ]},
 {id:'ch19',t:'Хархалзан элээтийн тулаан',d:'Ван хантай байлдсан нь, Жүрчидэй, Хуйлдар, Өгөөдэй, Борохул. §170–177',cv:3,ps:[
- [300,()=>sky('D',300)+mnt(300,300,260,180,'#a8906a')+grd(230,'#a89a6a')+army(250,6,711,temY,'#5a3a24'),
+ [300,()=>sky('D',300)+mnt(300,300,260,180,'#a8906a')+grd(230,'#a89a6a')+army(250,6,711,temK,'#5a3a24'),
   [['n',3,3,82,'Чингис Хархалзан элээтэд байхад Ван хан их цэрэгтэй хүрч ирэв.']]],
  [320,()=>sky('S',320)+bust(temK,120,200,.85,'fierce')+bust(jurch,300,200,.85,'fierce',{f:1}),
   [['s',3,3,50,'Хэн түрүүлж дайрах вэ?','bl'],['s',50,72,47,'Уруудыг удирдаж би дайрна!','tr']]],
@@ -951,7 +986,7 @@ CH0.push(
  '/',
  [300,()=>sky('I',300)+lat(0,300,'#5a3a24',.2)+fire(200,290,.8)+bust(temK,200,190,.9,'sad'),
   [['n',3,3,80,'Чингис нулимс унагаж, шархыг нь халуун төмрөөр түлж эмчлэв.']]],
- [300,()=>sky('S',300)+wat(220,300,'#4a6a8a',715)+army(210,7,716,temY,'#5a3a24'),
+ [300,()=>sky('S',300)+wat(220,300,'#4a6a8a',715)+army(210,7,716,temK,'#5a3a24'),
   [['n',3,3,80,'Чингис хоёр мянга зургаан зуун цэрэгтэйгээ Халх голыг уруудан нүүв. Шархтай Хуйлдар нас барав.']]],
  '/',
  [380,()=>sky('D',380)+grd(290,'#a89a6a')+bust(temK,200,200,1.05,'sad'),
@@ -996,9 +1031,9 @@ CH0.push(
  [300,()=>sky('D',300)+grd(220,'#c8a86a')+spdH(100,260,30,801)+horse(200,270,.8,'#efe6d4',rideC(alakh),1),
   [['n',3,3,82,'Онгудын Алахуш-дигитхури Ю-Хунан элчээр Найманы санааг Чингист мэдэгдэв.']]],
  '/',
- [340,()=>sky('S',340)+grd(230,'#86b064')+army(250,8,802,temY,'#5a3a24')+army(290,8,803,P.yes,'#3a2a24')+bust(temK,200,150,.7,'fierce'),
+ [340,()=>sky('S',340)+grd(230,'#86b064')+army(250,8,802,temK,'#5a3a24')+army(290,8,803,P.yes,'#3a2a24')+bust(temK,200,150,.7,'fierce'),
   [['n',3,3,92,'Чингис цэргээ мянга, зуу, аравтаар зохион, наян хэвтүүл, далан торгууд сонгож хишигтэн байгуулав.']]],
- [300,()=>sky('G',300)+rays(200,140,40,'#fff',.4)+grd(230,'#86b064')+horse(200,280,.95,'#c98a3a',rideC(temK)+BAN,1),
+ [300,()=>sky('G',300)+rays(200,140,40,'#fff',.4)+grd(230,'#86b064')+horse(200,280,.95,'#5a3a24',rideC(temK)+BAN,1),
   [['n',3,3,82,'Хулгана жил тугаа сүүгээр тахиж, Найманыг дайлахаар мордов.']]],
  '/',
  [320,()=>sky('N',320)+stars(80,160,804)+grd(200,'#141a2e')+(()=>{const r=R(805);let s='';for(let i=0;i<34;i++)s+=fire(f1(r()*400),f1(210+r()*110),.18+r()*.14);return s})(),
@@ -1013,7 +1048,7 @@ CH0.push(
  '/',
  [300,()=>sky('N',300)+stars(50,170,808)+grd(220,'#141a2e')+horse(220,280,.7,'#2a2a3a',rideC(jam),1)+spdH(160,270,18,809),
   [['n',3,3,82,'Жамуха Найманаас нууцаар салж, Чингист мэдээ илгээв.']]],
- [420,()=>sky('N',420)+stars(50,150,810)+moon(80,60,20)+cliff(180,420)+haze(0,420,'#2a0a0a',.3)+[0,1,2,3].map(i=>flipG(160-i*30,horse(0,220+i*50,.4,'#2a2a2a',rideC(buq,'spear'),1))).join('')+army(380,4,811,temY,'#5a3a24')+sfx('ААА!',220,170,44,10),
+ [420,()=>sky('N',420)+stars(50,150,810)+moon(80,60,20)+cliff(180,420)+haze(0,420,'#2a0a0a',.3)+[0,1,2,3].map(i=>flipG(160-i*30,horse(0,220+i*50,.4,'#2a2a2a',rideC(buq,'spear'),1))).join('')+army(380,4,811,temK,'#5a3a24')+sfx('ААА!',220,170,44,10),
   [['n',3,3,70,'Наху гүний ууланд бүслэгдсэн Найман цэрэг шөнө хадаас унав.']]],
  [300,()=>sky('S',300)+bust(tayang,200,190,.95,'closed'),
   [['n',3,3,76,'Таян хан шархдаж нас барав. Хүчүлүг зугтаж, Гүрбэсүг олзолжээ.']]]
@@ -1044,7 +1079,7 @@ CH0.push(
 {id:'ch23',t:'Их хуралдай',d:'1206 онд Их Монгол Улс байгуулагдсан нь, мянганы ноёд, шагнал. §202–208',cv:0,ps:[
  [440,()=>sky('G',440)+rays(200,160,70,'#fff',.45)+grd(320,'#86b064')+TUG(200,330,1)+bust(temK,200,280,.75,'fierce')+army(400,9,831,P.yes,'#5a3a24'),
   [['n',3,3,80,'Барс жил Онон мөрний эхэнд есөн хөлт цагаан тугаа мандуулав.'],['n',30,88,67,'Чингисийг бүх Монголын их хаан өргөмжлөв.']]],
- [300,()=>sky('Y',300)+grd(200,'#86b064')+army(220,9,832,temY,'#5a3a24')+army(260,9,833,P.yes,'#3a2a24'),
+ [300,()=>sky('Y',300)+grd(200,'#86b064')+army(220,9,832,temK,'#5a3a24')+army(260,9,833,P.yes,'#3a2a24'),
   [['n',3,3,70,'Мянганы ноёд ерэн таван хүн болов.']]],
  [300,()=>sky('I',300)+lat(0,300,'#5a3a24',.2)+bust(shigiA,200,190,.95,'calm'),
   [['n',3,3,92,'Шигихутугийг их засагч болгож, улсын хэрэг шүүхийг даалгав.']]],
@@ -1096,7 +1131,7 @@ CH0.push(
  [300,()=>sky('N',300)+stars(40,150,902)+fire(200,260,.6)+bust(borog,140,200,.8,'worry')+bust(oged,280,220,.7,'closed',{f:1}),
   [['n',3,3,92,'Хархалзан элээтэд шархадсан Өгөөдэйн шархыг Борохул сорж, шөнөжин хамгаалсан.']]],
  '/',
- [400,()=>sky('G',400)+grd(280,'#86b064')+ger(200,270,1.2,0)+army(330,8,903,temY,'#5a3a24')+army(380,8,904,P.yes,'#3a2a24',1),
+ [400,()=>sky('G',400)+grd(280,'#86b064')+ger(200,270,1.2,0)+army(330,8,903,temK,'#5a3a24')+army(380,8,904,P.yes,'#3a2a24',1),
   [['n',3,3,92,'Найман мянган торгууд, хоёр мянган хэвтүүл, хорчин нийлж түмэн хишигтэн болов.']]],
  [340,()=>sky('N',340)+stars(70,170,905)+moon(330,60,22)+grd(250,'#141a2e')+ger(200,260,1.1,1)+fig(sulH,80,320,.6,'fierce',{hold:SPEAR})+fig(uri,320,320,.6,'fierce',{hold:SPEAR}),
   [['s',3,3,60,'Хэвтүүлийн дэргэдүүр бүү явтугай!','br'],['n',40,86,57,'Шөнө хааны ордыг хэвтүүл сахина.']]],
@@ -1137,9 +1172,9 @@ CH0.push(
   [['n',3,3,92,'Дэв тэнгэр үгүй болсноос хойш хонхотны хөвүүд номхров.']]]
 ]},
 {id:'ch26',t:'Алтан хааныг дайлсан нь',d:'Хятад, Тангудын аян, Жунду хот. §247–253',cv:1,ps:[
- [340,()=>sky('D',340)+mnt(200,240,440,200,'#6a6a7a',0)+grd(240,'#c8a86a')+army(270,8,921,temY,'#5a3a24')+army(310,8,922,P.yes,'#3a2a24'),
+ [340,()=>sky('D',340)+mnt(200,240,440,200,'#6a6a7a',0)+grd(240,'#c8a86a')+army(270,8,921,temK,'#5a3a24')+army(310,8,922,P.yes,'#3a2a24'),
   [['n',3,3,92,'Хонин жил (1211) Чингис Хятадын Алтан хааныг дайлахаар мордож, Цавчаалын боомтыг давав.']]],
- [400,()=>sky('R',400)+city(260,'#8a7a64')+smoke(80,120)+smoke(320,110)+grd(260,'#6a5a3a')+spdH(270,380,20,923)+horse(110,370,.7,'#c98a3a',rideC(jebe,'spear'),1)+horse(270,380,.65,'#5a3a24',rideC(temY,'shield'),1)+sfx('ДАЙР!',200,40,44,-6),
+ [400,()=>sky('R',400)+city(260,'#8a7a64')+smoke(80,120)+smoke(320,110)+grd(260,'#6a5a3a')+spdH(270,380,20,923)+horse(110,370,.7,'#c98a3a',rideC(jebe,'spear'),1)+horse(270,380,.65,'#5a3a24',rideC(temK,'shield'),1)+sfx('ДАЙР!',200,40,44,-6),
   [['n',3,3,82,'Жунду болон олон хот балгасыг эзлүүлэхээр цэрэг явуулав.']]],
  '/',
  [320,()=>sky('I',320)+lat(0,320,'#a8282a',.15)+bust(altanK,200,200,1,'worry'),
@@ -1169,7 +1204,7 @@ CH0.push(
  '/',
  [300,()=>sky('Y',300)+grd(240,'#d8b878')+bust(asha,200,200,.95,'fierce'),
   [['n',3,3,92,'Тангудын Аша хамбу Сартаулын аянд цэрэг өгөхөөс татгалзав.']]],
- [420,()=>sky('D',420)+city(270,'#c8b088')+grd(270,'#c8a86a')+spdH(280,400,24,932)+horse(100,390,.72,'#efe6d4',rideC(temK,'bow')+BAN,1)+horse(240,400,.62,'#5a3a24',rideC(tolui,'spear'),1)+flipG(370,horse(0,395,.55,'#2a2a2a',rideC(sart,'sword'),1))+arr(170,190,4,90)+sfx('ДАЙР!',200,40,44,6),
+ [420,()=>sky('D',420)+city(270,'#c8b088')+grd(270,'#c8a86a')+spdH(280,400,24,932)+horse(100,390,.72,'#5a3a24',rideC(temK,'bow')+BAN,1)+horse(240,400,.62,'#5a3a24',rideC(tolui,'spear'),1)+flipG(370,horse(0,395,.55,'#2a2a2a',rideC(sart,'sword'),1))+arr(170,190,4,90)+sfx('ДАЙР!',200,40,44,6),
   [['n',3,3,92,'Туулай жил (1219) мордож Бухар, Сэмисгяб, Отрар хотыг эзлэв.']]],
  '/',
  [340,()=>sky('S',340)+wat(230,340,'#4a7aa8',933)+flipG(300,horse(0,300,.7,'#2a2a2a',rideC(jalal,'sword'),1))+sfx('ШАЛ!',120,100,40,-8),
@@ -1183,12 +1218,12 @@ CH0.push(
   [['n',3,3,92,'Чингис хаан долоон жил аян дайнд явж, Туулын Хар шугуйд ордоо буулгав.']]]
 ]},
 {id:'ch28',t:'Чингис хааны таалал',d:'Тангудын аян, Арбухын хулан, Чингис хаан тэнгэрт халив. §265–268',cv:0,ps:[
- [400,()=>sky('S',400)+mnt(200,280,440,180,'#8a8aa0',1)+grd(280,'#c8b088')+spdH(240,380,26,941)+horse(260,370,.8,'#8a5a3a',rideC(temK,'bow'),1)+[0,1,2].map(i=>horse(40+i*60,330+i*16,.4,'#d8b888','',1)).join('')+sfx('УНАВ!',300,90,44,10),
+ [400,()=>sky('S',400)+mnt(200,280,440,180,'#8a8aa0',1)+grd(280,'#c8b088')+spdH(240,380,26,941)+horse(260,370,.8,'#5a3a24',rideC(temK,'bow'),1)+[0,1,2].map(i=>horse(40+i*60,330+i*16,.4,'#d8b888','',1)).join('')+sfx('УНАВ!',300,90,44,10),
   [['n',3,3,92,'Арбухад хулан агнахад зост бор морь үргэж Чингис хааныг унагав.']]],
  [320,()=>sky('N',320)+stars(50,160,942)+ger(200,260,1.1,1)+bust(yesui,200,220,.6,'worry'),
   [['n',3,3,92,'Цоорхад буудаллахад хаан халуурчээ. Есүй хатан ноёдод мэдэгдэв.']]],
  '/',
- [380,()=>sky('R',380)+mnt(220,300,440,200,'#5a4a4a',1)+army(320,8,943,temY,'#5a3a24')+army(360,6,944,asha,'#2a2a2a',1)+sfx('ДАЙР!',200,60,44,-6),
+ [380,()=>sky('R',380)+mnt(220,300,440,200,'#5a4a4a',1)+army(320,8,943,temK,'#5a3a24')+army(360,6,944,asha,'#2a2a2a',1)+sfx('ДАЙР!',200,60,44,-6),
   [['n',3,3,92,'Чингис Алашад Аша хамбуг цохиж, Тангуд иргэнийг дарав.']]],
  [320,()=>sky('I',320)+lat(0,320,'#8a2a2a',.15)+bust(tangB,200,200,.95,'sad'),
   [['n',3,3,92,'Бурхан хаан бэлэг барин мөргөсөн ч Чингис зарлиг буулгав. Тангуд улс мөхөв.']]],
@@ -1226,7 +1261,7 @@ CH0.push(
 
 
 
-const {CH,HERO}=(()=>{
+const {CH,HERO,KCAST}=(()=>{
 // shared helpers for the khan comics (uses the Нууц товчоо drawing kit)
 const T=(t,x,y,sz,c='#1d1216',a='middle',w=700)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Rubik,DejaVu Sans,Arial,sans-serif" font-weight="${w}" font-size="${sz}" fill="${c}">${t}</text>`;
 const kid={skin:'#f0cdb0',hair:'#1b1512',style:'kid',deel:'#2d8a7a',trim:'#f2c14e',eye:'#4a2e1e'};
@@ -1250,8 +1285,8 @@ const ink=(h)=>`<rect width="400" height="${h}" fill="#0d0d12"/>`;
 // Эх дагина Дондогдулам — манга комик. Sources: en.wikipedia Tsendiin_Dondogdulam, Bogd_Khan, Bogd_Khanate_of_Mongolia; news.mn (Богд хааны ордон музей, 140 жилийн ой, 2014).
 const dond={skin:'#f6d8c0',hair:'#16131f',style:'long',deel:'#2f6aa8',trim:'#f0c25a',eye:'#5a3a28',blush:1};
 const dondG={...dond,style:'girl',deel:'#c0392b'};
-const dondY={...dond,deel:'#6a8a5a'};
-const dondO={...dond,deel:'#3a5a8a'};
+const dondY={...dond};
+const dondO={...dond};
 const bogd={skin:'#e8c2a0',hair:'#2a2018',style:'short',deel:'#e8b020',trim:'#c8302e',eye:'#3a2a1e'};
 const bogdK={skin:'#f0cdb0',hair:'#3a2a20',style:'kid',deel:'#e8b020',trim:'#c8302e',eye:'#4a2e1e'};
 const lady={skin:'#f0d0b4',hair:'#16131f',style:'long',deel:'#7a2a5a',trim:'#e8c04a',eye:'#4a2e1e',blush:1};
@@ -1291,7 +1326,7 @@ const CH=[
 {id:'ch1',t:'Хэнтийн охин',d:'Дондогдуламын бага нас, ур ухаан, Богд гэгээнтэй уулзсан нь.',cv:2,ps:[
  [300,()=>steppe('Y',300,3101)+cloud(80,50,.6)+ger(90,238,.8)+fig(dondG,220,294,.46,'happy',{kid:1})+horse(320,284,.55,'#efe6d4'),
   [['n',3,3,74,'1874 онд Хэнтийн нутагт Цэнд гэдэг хүний гэрт охин төржээ. Түүнийг Дондогдулам гэж нэрлэв.']]],
- [300,()=>steppe('Y',300,3111)+spdH(180,280,12,3112)+horse(190,282,.74,'#c98a3a',rideC(dondG,'bow'),1)+target(350,250,.45),
+ [300,()=>steppe('Y',300,3111)+spdH(180,280,12,3112)+horse(190,282,.74,'#efe6d4',rideC(dondG,'bow'),1)+target(350,250,.45),
   [['n',3,3,60,'Тэр морь унах, сур харвахдаа гаргууд байв.'],['y',4,36,30,'Тав!','br']],1],
  [300,()=>flat('#f4e8d0',300)+foc(200,150,80,3121,90)+fig(dondG,140,296,.5,'calm',{kid:1})+hoop(270,170,.9),
   [['n',3,3,60,'Бас хатгамал хатгах гоё ур чадвартай байжээ.']]],
@@ -1363,10 +1398,17 @@ const CH=[
 ]}
 ];
 
-return {CH,HERO};
+const CAST=[
+ ['Эх дагина Дондогдулам','Хөх дээл, далавч үс, улаан хатны малгай. Цагаан морьтой.',()=>dondF(dond,80,198,.62,'smile')],
+ ['Дондогдулам (бага нас)','Улаан дээлтэй бяцхан охин.',()=>fig(dondG,80,198,.54,'happy',{kid:1})],
+ ['Богд хаан','Шар дээл, шар малгай.',()=>bogdF(80,198,.66,'smile')]
+];
+
+return {CH,HERO,KCAST:typeof CAST==='undefined'?[]:CAST};
 })();
 CH.forEach(c=>c.pl=c.ps.filter(e=>e!=='/'));
 document.getElementById('hs').innerHTML=HERO;
+if(KCAST.length){document.getElementById('cast').innerHTML=KCAST.map(([n,d,f])=>`<figure><svg viewBox="0 0 160 200" aria-hidden="true">${f()}</svg><figcaption><b>${n}</b><span>${d}</span></figcaption></figure>`).join('');document.getElementById('castB').hidden=false}
 
 /* ---------- app ---------- */
 const $=id=>document.getElementById(id);
@@ -1377,8 +1419,8 @@ const bub=b=>{const [k,x,y,w,txt,tail]=b;return `<div class="b ${k}${tail&&tail!
 const panel=(p,i)=>`<figure class="pan" id="p${i}" data-i="${i}" style="flex:${(400/p[0]).toFixed(3)} 1 0;aspect-ratio:400/${p[0]}"><svg viewBox="0 0 400 ${p[0]}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Самбар ${i+1}">${p[1]()}</svg>${p[2].map(bub).join('')}</figure>`;
 
 function pages(c){let out='',pg=[],row=[],i=0,n=1;const fr=()=>{if(row.length){pg.push(`<div class="row">${row.join('')}</div>`);row=[]}},fp=()=>{fr();if(pg.length){out+=`<section class="mpg" aria-label="Хуудас ${n}">${pg.join('')}<span class="pno">${n++}</span></section>`;pg=[]}};for(const e of c.ps){if(e==='/'){fp();continue}row.push(panel(e,i++));if(!e[3])fr()}fp();return out}
-const CK='ntk-col',setCol=on=>{$('rd').classList.toggle('mono',!on);$('tg').setAttribute('aria-pressed',on?'true':'false');$('tg').textContent=on?'Өнгөт':'Хар цагаан';try{localStorage.setItem(CK,on?'1':'0')}catch(e){}};
-let colOn=false;try{colOn=localStorage.getItem(CK)==='1'}catch(e){}
+const CK='ntk-col2',setCol=on=>{$('rd').classList.toggle('mono',!on);$('tg').setAttribute('aria-pressed',on?'true':'false');$('tg').textContent=on?'Өнгөт':'Хар цагаан';try{localStorage.setItem(CK,on?'1':'0')}catch(e){}};
+let colOn=true;try{const v=localStorage.getItem(CK);if(v!==null)colOn=v==='1'}catch(e){}
 setCol(colOn);
 $('tg').addEventListener('click',()=>{colOn=!colOn;setCol(colOn)});
 $('ls').innerHTML=CH.map((c,i)=>{const p=c.pl[c.cv];return `<button class="ch" data-c="${c.id}"><svg viewBox="0 0 400 ${p[0]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p[1]()}</svg><div><small>${i+1}-р бүлэг</small><b>${c.t}</b><span>${c.d}</span><em>${c.pl.length} самбар</em></div></button>`}).join('');
@@ -1431,6 +1473,8 @@ $('nx').addEventListener('click',()=>step(1));
 document.addEventListener('keydown',e=>{if(!cur)return;if(e.key=='ArrowRight'||e.key=='j'){e.preventDefault();step(1)}if(e.key=='ArrowLeft'||e.key=='k'){e.preventDefault();step(-1)}});
 function route(){const h=location.hash.slice(1);if(/^ch\d+$/.test(h))showCh(h);else showHome()}
 window.addEventListener('hashchange',route);
+const CAST=[[P.tem,'Тэмүжин','бага нас'],[temY,'Тэмүжин','залуу нас'],[temK,'Чингис хаан','алтан шар малгай, сахалтай'],[P.hoe,'Өэлүн эх','ногоон богтаг'],[borteW,'Бөртэ үжин','улаан ягаан богтаг'],[jam,'Жамуха','улаан малгай, хар дээл'],[khasA,'Хасар','цэнхэр дээл'],[P.belg,'Бэлгүтэй','ягаан хөх дээл'],[boor,'Боорчу','ногоовтор дээл'],[jelm,'Зэлмэ','саарал хөх дээл'],[muk,'Мухулай','хар хөх дээл'],[zuchi,'Зүчи','хүрэн малгай'],[tsag,'Цагаадай','нил ягаан дээл'],[oged,'Өгөөдэй','хөх малгай'],[tolui,'Толуй','ногоон дээл']];
+try{document.getElementById('cs').innerHTML=CAST.map(([c,n,d])=>`<figure><svg viewBox="0 0 200 200" aria-hidden="true">${c.hat==='bogtag'?bust(c,100,170,.7,'calm'):bust(c,100,108,1.2,'calm')}</svg><figcaption>${n}<small>${d}</small></figcaption></figure>`).join('')}catch(e){}
 route();
 }
 </script>
