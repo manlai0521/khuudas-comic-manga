@@ -32,13 +32,15 @@ const line = (t, cls) => { const li = document.createElement('li'); li.textConte
 const load = (url) => new Promise((ok, no) => { const n = f.cloneNode(); n.src = url; n.onload = () => ok(n.contentWindow); f.replaceWith(n); f = n; setTimeout(() => no(new Error('timeout')), 30000); });
 const go = async (win, id) => { win.location.replace(win.location.href.split('#')[0] + '#' + id); for (let i = 0; i < 100 && (win.document.getElementById('rd').hidden !== (id === 'home') || (id !== 'home' && !win.document.getElementById('rt').textContent.startsWith(id.slice(2) + '.'))); i++) await wait(10); await win.document.fonts.ready; await wait(5); };
 
+/* бичвэр нь өөрийн хүрээнээс хэдэн px гарсан */
+function spill(e) { const g = e.ownerDocument.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(), r = e.getBoundingClientRect(); return Math.max(r.left - t.left, t.right - r.right, r.top - t.top, t.bottom - r.bottom); }
 /* Самбар доторх бөмбөлгүүд: эргүүлээгүй хайрцгаар нь хэмжинэ */
 function boxes(pan) {
   return [...pan.querySelectorAll('.b')].map((e) => {
     const t = getComputedStyle(e).translate.split(' ').map((v) => (v.endsWith('%') ? (parseFloat(v) / 100) * e.offsetWidth : parseFloat(v) || 0));
     const mix = getComputedStyle(e).translate.match(/calc\((-?[\d.]+)% ([+-]) (-?[\d.]+)px\)\s*(-?[\d.]+)?/);
     const x = mix ? (mix[1] / 100) * e.offsetWidth + (mix[2] === '-' ? -mix[3] : +mix[3]) : t[0], y = mix ? +(mix[4] || 0) : t[1] || 0;
-    return { e, x: e.offsetLeft + x, y: e.offsetTop + y, w: e.offsetWidth, h: e.offsetHeight, over: e.scrollWidth - e.clientWidth, text: e.textContent };
+    return { e, x: e.offsetLeft + x, y: e.offsetTop + y, w: e.offsetWidth, h: e.offsetHeight, over: spill(e), text: e.textContent };
   });
 }
 function measure(doc, at) {
