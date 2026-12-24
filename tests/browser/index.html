@@ -30,7 +30,7 @@ const check = (ok, msg) => { checks++; if (!ok) { bad.push(msg); line(msg, 'bad'
 const line = (t, cls) => { const li = document.createElement('li'); li.textContent = t; li.className = cls; $('log').append(li); };
 /* хуудас бүрд шинэ iframe: hash солих түүх хуримтлагдаж, дараагийн хуудас гацахаас сэргийлнэ */
 const load = (url) => new Promise((ok, no) => { const n = f.cloneNode(); n.src = url; n.onload = () => ok(n.contentWindow); f.replaceWith(n); f = n; setTimeout(() => no(new Error('timeout')), 30000); });
-const go = async (win, id) => { win.location.replace('#' + id); for (let i = 0; i < 100 && (win.document.getElementById('rd').hidden !== (id === 'home') || (id !== 'home' && !win.document.getElementById('rt').textContent.startsWith(id.slice(2) + '.'))); i++) await wait(10); await win.document.fonts.ready; await wait(5); };
+const go = async (win, id) => { win.location.replace(win.location.href.split('#')[0] + '#' + id); for (let i = 0; i < 100 && (win.document.getElementById('rd').hidden !== (id === 'home') || (id !== 'home' && !win.document.getElementById('rt').textContent.startsWith(id.slice(2) + '.'))); i++) await wait(10); await win.document.fonts.ready; await wait(5); };
 
 /* Самбар доторх бөмбөлгүүд: эргүүлээгүй хайрцгаар нь хэмжинэ */
 function boxes(pan) {
