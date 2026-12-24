@@ -18,10 +18,10 @@ export const library = () => JSON.parse(read('khuudas-san.html').match(/\/\*BUIL
 export const text = (s) => s.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 export const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 
-function element(id) {
-  const on = {}, attrs = {}, cls = new Set();
+function element(id, tag = '') {
+  const on = {}, attrs = {}, cls = new Set((tag.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(' '));
   return {
-    id, innerHTML: '', textContent: '', hidden: false, value: '', href: '', style: {}, dataset: {}, offsetHeight: 60, on, attrs,
+    id, innerHTML: '', textContent: '', hidden: /\shidden[\s>]/.test(tag), value: '', href: '', style: {}, dataset: {}, offsetHeight: 60, on, attrs,
     classList: {
       add: (c) => cls.add(c), remove: (c) => cls.delete(c), contains: (c) => cls.has(c),
       toggle: (c, f) => { const v = f ?? !cls.has(c); if (v) cls.add(c); else cls.delete(c); return v; },
@@ -38,7 +38,7 @@ function element(id) {
 /* HTML файлын скриптийг хуурамч DOM дээр ажиллуулна. Скрипт алдаа шидвэл дуудагчид нь хүрнэ. */
 export function open(file, { pathname = '/' + file.replace(/index\.html$/, ''), hash = '', storage = {}, api } = {}) {
   const html = read(file), ids = new Map(), win = {};
-  for (const m of html.replace(/<script>[\s\S]*<\/script>/, '').matchAll(/\sid="([^"]+)"/g)) ids.set(m[1], element(m[1]));
+  for (const m of html.replace(/<script>[\s\S]*<\/script>/, '').matchAll(/<[a-z][^>]*\sid="([^"]+)"[^>]*>/g)) ids.set(m[1], element(m[1], m[0]));
   const listen = (t, f) => { (win[t] ??= []).push(f); };
   const location = {
     pathname, origin: 'http://x', get href() { return 'http://x' + pathname + this.hash; },
@@ -48,7 +48,7 @@ export function open(file, { pathname = '/' + file.replace(/index\.html$/, ''), 
   const ls = { getItem: (k) => (k in storage ? storage[k] : null), setItem: (k, v) => { storage[k] = String(v); }, removeItem: (k) => { delete storage[k]; } };
   const g = {
     console, URL, location, localStorage: ls, sessionStorage: ls, scrollY: 0, innerWidth: 1280,
-    document: { getElementById: (i) => ids.get(i) ?? null, querySelector: (s) => ids.get('sel:' + s) ?? ids.set('sel:' + s, element(s)).get('sel:' + s), querySelectorAll: () => [], addEventListener: listen, createElement: element, createRange: () => ({ selectNodeContents() {}, getClientRects: () => [] }), body: element('body') },
+    document: { getElementById: (i) => ids.get(i) ?? null, querySelector: (s) => ids.get('sel:' + s) ?? ids.set('sel:' + s, element(s)).get('sel:' + s), querySelectorAll: () => [], addEventListener: listen, createElement: (t) => element(t), createRange: () => ({ selectNodeContents() {}, getClientRects: () => [] }), body: element('body') },
     addEventListener: listen, scrollTo() {}, matchMedia: () => ({ matches: false }), requestAnimationFrame: (f) => f(),
     getComputedStyle: () => ({}), IntersectionObserver: class { observe() {} disconnect() {} },
     fetch: async () => (api ? { ok: true, status: 200, json: async () => api } : Promise.reject(new Error('offline'))),
