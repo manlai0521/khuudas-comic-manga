@@ -1443,16 +1443,13 @@ const panel=(p,i)=>`<figure class="pan" id="p${i}" data-i="${i}" style="flex:${(
 
 /* бөмбөлгийг самбарт багтааж, давхцлыг салгана: B=[{x,y,w,h}], самбар W×H (px) */
 function place(B,W,H){
-  const m=4,g=8;
-  for(const b of B){if(b.x<0)b.x=m;if(b.x+b.w>W)b.x=Math.max(m,W-m-b.w);if(b.y<0)b.y=m;if(b.y+b.h>H)b.y=Math.max(m,H-m-b.h)}
-  for(let k=0;k<4;k++){
-    const s=[...B].sort((a,b)=>a.y-b.y||a.x-b.x);
-    s.forEach((a,i)=>{for(const b of s.slice(i+1)){
-      if(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)<=0||a.y+a.h<=b.y)continue;
-      const need=a.y+a.h+g-b.y,down=Math.max(0,Math.min(need,H-m-b.h-b.y));
-      b.y+=down;a.y-=Math.min(need-down,Math.max(0,a.y-m));
-    }});
-  }
+  const m=4,g=8,s=[...B].sort((a,b)=>a.y-b.y||a.x-b.x),X=(a,b)=>Math.min(a.x+a.w,b.x+b.w)>Math.max(a.x,b.x),hit=(a,b)=>X(a,b)&&a.y+a.h>b.y&&b.y+b.h>a.y;
+  for(const b of B){if(b.x+b.w>W)b.x=W-m-b.w;if(b.x<0)b.x=m;if(b.y+b.h>H)b.y=H-m-b.h;if(b.y<0)b.y=m}
+  /* дээрээс доош түлхээд, доод ирмэгээс хэтэрвэл буцаан дээш */
+  s.forEach((b,i)=>{for(const a of s.slice(0,i))if(hit(a,b))b.y=a.y+a.h+g});
+  for(let i=s.length-1;i>=0;i--){const b=s[i];if(b.y+b.h>H)b.y=H-m-b.h;for(const a of s.slice(0,i))if(hit(a,b)||X(a,b)&&a.y>b.y)a.y=b.y-g-a.h}
+  /* босоогоор багтахгүй бол хоёр тийш */
+  s.forEach((b,i)=>{if(b.y<0)b.y=m;for(const a of s.slice(0,i))if(hit(a,b)&&a.w+b.w+2*m<=W){const[l,r]=a.x<=b.x?[a,b]:[b,a];l.x=m;r.x=W-m-r.w}});
 }
 function tidy(){for(const p of document.querySelectorAll('.pan')){const L=[...p.querySelectorAll('.b')],W=p.clientWidth,H=p.clientHeight;if(!W||!L.length)continue;const o=L.map(e=>{const w=e.offsetWidth;return{x:e.offsetLeft-(e.dataset.c?w/2:0),y:e.offsetTop,w,h:e.offsetHeight}}),B=o.map(b=>({...b}));place(B,W,H);L.forEach((e,i)=>{const x=B[i].x-o[i].x,y=B[i].y-o[i].y;e.style.translate=x||y?`calc(${e.dataset.c?'-50%':'0%'} + ${x.toFixed(1)}px) ${y.toFixed(1)}px`:e.dataset.c?'-50% 0':''})}}
 window.addEventListener('resize',tidy);

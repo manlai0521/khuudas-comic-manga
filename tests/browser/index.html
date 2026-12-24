@@ -75,7 +75,7 @@ for (const [name, url] of pages) {
   check(ids.length > 0, `${name}: бүлгийн жагсаалт хоосон (скрипт ажиллаагүй)`);
   try { await Promise.all(['500', '900'].map((k) => doc.fonts.load(`${k} 16px Rubik`, 'аөү'))); } catch {}
   for (const w of WIDTHS) {
-    $('sum').textContent = `Шалгаж байна: ${name}, ${w} px… (нийт 5 минут орчим, энэ цонхыг нээлттэй байлгаарай)`;
+    $('sum').textContent = `Шалгаж байна: ${name}, ${w} px… (нийт 10 минут орчим, энэ цонхыг нээлттэй байлгаарай)`;
     f.style.width = w + 'px';
     await go(win, 'home');
     check(doc.documentElement.scrollWidth <= w, `${name}, нүүр, ${w} px: хуудас хажуу тийш гүйж байна`);

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, COMICS, read, open, readComic, imageSize, attr, text } from './lib/site.mjs';
-import { layout, problems } from './lib/layout.mjs';
+import { layout, problems, placer } from './lib/layout.mjs';
 
 const PHONES = [320, 360, 390, 430], WIDE = [601, 768, 1280];
 const none = (list, msg) => assert.equal(list.length, 0, `${msg}:\n  ${list.slice(0, 40).join('\n  ')}`);
@@ -157,5 +157,27 @@ describe('Нууц товчоо', () => {
   test('хэрэглэгчийн тогтоосон нэрийн бичлэг хэвээр', () => {
     const s = readComic('index.html').chapters.map((c) => text(c.page) + c.panels.map((p) => (p.img ? attr(p.img, 'alt') : '')).join(' ')).join(' ');
     for (const n of ['Алун гуа', 'Добу мэргэн', 'Тогоцог өндөр', 'Хорилдай мэргэн', 'Ган мөрөн', 'Бөртэ чоно']) assert.ok(s.includes(n), n);
+  });
+});
+
+describe('place(): бөмбөлөг байрлуулах функц', () => {
+  // [хаана, самбарын өргөн, өндөр, [x, y, өргөн, өндөр]…]: Chrome дээр 320 px өргөнд хэмжсэн бодит утгууд
+  const REAL = [
+    ['Хубилай хаан, 2-р бүлэг, 9-р самбар', 259, 193, [8, 6, 166, 111], [135, 112, 83, 90]],
+    ['Чингүнжав, 3-р бүлэг, 3-р самбар', 259, 233, [57, 58, 145, 47], [57, 107, 145, 63], [57, 149, 145, 63]],
+  ];
+  const run = (W, H, ...b) => { const B = b.map(([x, y, w, h]) => ({ x, y, w, h })); placer(read('anu-khatan/index.html'))(B, W, H); return B; };
+
+  for (const [name, W, H, ...b] of REAL) test(`${name}: жижиг утсан дээр ч давхцахгүй`, () => {
+    const B = run(W, H, ...b).map((x) => ({ ...x, wide: 0, text: '' }));
+    assert.deepEqual(problems([{ i: 0, W, H, boxes: B }]), []);
+  });
+  test('зөв байрласан бөмбөлгийг хөдөлгөхгүй', () => {
+    const b = [[10, 10, 100, 40], [150, 30, 100, 40], [20, 120, 100, 40]];
+    assert.deepEqual(run(300, 200, ...b), b.map(([x, y, w, h]) => ({ x, y, w, h })));
+  });
+  test('бүх комик ижил функцтэй', () => {
+    const src = (f) => read(f).match(/^function place\([\s\S]*?^function tidy.*$/m)[0];
+    for (const c of COMICS) assert.equal(src(c + '/index.html'), src('index.html'), c);
   });
 });
