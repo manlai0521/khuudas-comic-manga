@@ -57,12 +57,13 @@ h2{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 18px;font-weight:90
 .mpg{position:relative;background:#fbfaf5;padding:12px 12px 30px;margin:0 0 18px;container-type:inline-size;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 .row{display:flex;gap:9px;margin:0 0 9px;align-items:flex-start}
 .row:last-of-type{margin-bottom:0}
+@media (max-width:600px){.row{flex-direction:column}.row>.pan{flex:none!important;width:100%}}
 .pan{position:relative;margin:0;border:3px solid #111;overflow:hidden;background:#111}
 .pan svg{display:block;width:100%;height:100%}
 .mono .pan svg,.mono .ch svg{filter:grayscale(1) contrast(1.28) brightness(1.06)}
 .mono .pan::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.55) .7px,transparent 1.1px) 0 0/5px 5px;mix-blend-mode:multiply;opacity:.09;pointer-events:none;z-index:1}
 .pno{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:700 12px Rubik,Arial,sans-serif;color:#777}
-.b{position:absolute;font:500 clamp(12.5px,3.3cqw,17px)/1.28 Rubik,"Segoe UI",Arial,sans-serif;padding:.45em .7em;border-radius:1.3em;background:#fff;color:#111;border:2px solid #111;text-align:center;z-index:2}
+.b{position:absolute;min-width:min-content;font:500 clamp(12.5px,3.3cqw,17px)/1.28 Rubik,"Segoe UI",Arial,sans-serif;padding:.45em .7em;border-radius:1.3em;background:#fff;color:#111;border:2px solid #111;text-align:center;z-index:2}
 .b.n{border-radius:4px;background:#fff5dc;text-align:left;box-shadow:3px 3px 0 #111}
 .b.y{font-weight:900;border-width:3px;font-size:clamp(14px,3.9cqw,20px);transform:rotate(-2deg)}
 .mono .b.n{background:#fff;box-shadow:2px 2px 0 #111}
@@ -1403,6 +1404,21 @@ const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
 const bub=b=>{const [k,x,y,w,txt,tail]=b;return `<div class="b ${k}${tail&&tail!='none'?' t-'+tail:''}" style="left:${x}%;${y>76?'bottom:3%':`top:${y}%`};width:${w}%">${txt}</div>`};
 const panel=(p,i)=>`<figure class="pan" id="p${i}" data-i="${i}" style="flex:${(400/p[0]).toFixed(3)} 1 0;aspect-ratio:400/${p[0]}"><svg viewBox="0 0 400 ${p[0]}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Самбар ${i+1}">${p[1]()}</svg>${p[2].map(bub).join('')}</figure>`;
 
+/* бөмбөлгийг самбарт багтааж, давхцлыг салгана: B=[{x,y,w,h}], самбар W×H (px) */
+function place(B,W,H){
+  const m=4,g=8;
+  for(const b of B){if(b.x<0)b.x=m;if(b.x+b.w>W)b.x=Math.max(m,W-m-b.w);if(b.y<0)b.y=m;if(b.y+b.h>H)b.y=Math.max(m,H-m-b.h)}
+  for(let k=0;k<4;k++){
+    const s=[...B].sort((a,b)=>a.y-b.y||a.x-b.x);
+    s.forEach((a,i)=>{for(const b of s.slice(i+1)){
+      if(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)<=0||a.y+a.h<=b.y)continue;
+      const need=a.y+a.h+g-b.y,down=Math.max(0,Math.min(need,H-m-b.h-b.y));
+      b.y+=down;a.y-=Math.min(need-down,Math.max(0,a.y-m));
+    }});
+  }
+}
+function tidy(){for(const p of document.querySelectorAll('.pan')){const L=[...p.querySelectorAll('.b')],W=p.clientWidth,H=p.clientHeight;if(!W||!L.length)continue;const o=L.map(e=>{const w=e.offsetWidth;return{x:e.offsetLeft-(e.dataset.c?w/2:0),y:e.offsetTop,w,h:e.offsetHeight}}),B=o.map(b=>({...b}));place(B,W,H);L.forEach((e,i)=>{const x=B[i].x-o[i].x,y=B[i].y-o[i].y;e.style.translate=x||y?`calc(${e.dataset.c?'-50%':'0%'} + ${x.toFixed(1)}px) ${y.toFixed(1)}px`:e.dataset.c?'-50% 0':''})}}
+window.addEventListener('resize',tidy);
 function pages(c){let out='',pg=[],row=[],i=0,n=1;const fr=()=>{if(row.length){pg.push(`<div class="row">${row.join('')}</div>`);row=[]}},fp=()=>{fr();if(pg.length){out+=`<section class="mpg" aria-label="Хуудас ${n}">${pg.join('')}<span class="pno">${n++}</span></section>`;pg=[]}};for(const e of c.ps){if(e==='/'){fp();continue}row.push(panel(e,i++));if(!e[3])fr()}fp();return out}
 const CK='ntk-col2',setCol=on=>{$('rd').classList.toggle('mono',!on);$('tg').setAttribute('aria-pressed',on?'true':'false');$('tg').textContent=on?'Өнгөт':'Хар цагаан';try{localStorage.setItem(CK,on?'1':'0')}catch(e){}};
 let colOn=true;try{const v=localStorage.getItem(CK);if(v!==null)colOn=v==='1'}catch(e){}
@@ -1428,7 +1444,7 @@ function showCh(id){
   const c=CH[ci];cur=c;
   $('home').hidden=true;$('rd').hidden=false;
   $('rt').textContent=`${ci+1}. ${c.t}`;
-  $('pn').innerHTML=pages(c);
+  $('pn').innerHTML=pages(c);tidy();document.fonts&&document.fonts.ready.then(tidy);
   const nx=CH[ci+1];
   $('en').innerHTML=nx?`<p>${ci+1}-р бүлэг дууслаа.</p><div class="btns"><button class="btn" data-go="${nx.id}">Дараагийн бүлэг: ${nx.t} →</button></div>`:`<p>Батмөнх Даян хааны түүх энд төгсөв. Уншсанд баярлалаа!</p><div class="btns"><button class="btn" data-go="home">Бүлгүүд рүү буцах</button></div>`;
   if(obs)obs.disconnect();
