@@ -23,12 +23,14 @@ iframe{border:0;height:900px}
 <div id="box" aria-hidden="true"><iframe id="f" title="Шалгаж буй хуудас"></iframe></div>
 <script type="module">
 const WIDTHS = (new URLSearchParams(location.search).get('w') || '320,360,390,430,601,768,1280').split(',').map(Number);
-const $ = (id) => document.getElementById(id), f = $('f'), root = new URL('../../', location.href);
-let checks = 0; const bad = [];
+const $ = (id) => document.getElementById(id), root = new URL('../../', location.href);
+let checks = 0, f = $('f'); const bad = [];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const check = (ok, msg) => { checks++; if (!ok) bad.push(msg); };
+const check = (ok, msg) => { checks++; if (!ok) { bad.push(msg); line(msg, 'bad'); } };
 const line = (t, cls) => { const li = document.createElement('li'); li.textContent = t; li.className = cls; $('log').append(li); };
-const load = (url) => new Promise((ok, no) => { f.onload = () => ok(f.contentWindow); f.onerror = no; f.src = url; });
+/* хуудас бүрд шинэ iframe: hash солих түүх хуримтлагдаж, дараагийн хуудас гацахаас сэргийлнэ */
+const load = (url) => new Promise((ok, no) => { const n = f.cloneNode(); n.src = url; n.onload = () => ok(n.contentWindow); f.replaceWith(n); f = n; setTimeout(() => no(new Error('timeout')), 30000); });
+const go = async (win, id) => { win.location.replace('#' + id); for (let i = 0; i < 100 && (win.document.getElementById('rd').hidden !== (id === 'home') || (id !== 'home' && !win.document.getElementById('rt').textContent.startsWith(id.slice(2) + '.'))); i++) await wait(10); await win.document.fonts.ready; await wait(5); };
 
 /* Самбар доторх бөмбөлгүүд: эргүүлээгүй хайрцгаар нь хэмжинэ */
 function boxes(pan) {
@@ -71,11 +73,12 @@ for (const [name, url] of pages) {
   check(ids.length > 0, `${name}: бүлгийн жагсаалт хоосон (скрипт ажиллаагүй)`);
   try { await Promise.all(['500', '900'].map((k) => doc.fonts.load(`${k} 16px Rubik`, 'аөү'))); } catch {}
   for (const w of WIDTHS) {
+    $('sum').textContent = `Шалгаж байна: ${name}, ${w} px… (нийт 5 минут орчим, энэ цонхыг нээлттэй байлгаарай)`;
     f.style.width = w + 'px';
-    win.location.hash = 'home'; await wait(20);
+    await go(win, 'home');
     check(doc.documentElement.scrollWidth <= w, `${name}, нүүр, ${w} px: хуудас хажуу тийш гүйж байна`);
     for (const id of ids) {
-      win.location.hash = id; await wait(15); await doc.fonts.ready; await wait(5);
+      await go(win, id);
       const at = `${name}, ${w} px, ${id}`;
       check(doc.querySelectorAll('.pan').length > 0, `${at}: самбар алга`);
       check(doc.documentElement.scrollWidth <= w, `${at}: хуудас хажуу тийш гүйж байна`);
@@ -83,9 +86,8 @@ for (const [name, url] of pages) {
       if (w === WIDTHS[0]) for (const src of [...[...doc.querySelectorAll('.pan img')].map((i) => i.src), ...[...doc.querySelectorAll('.pan image')].map((i) => new URL(i.getAttribute('href'), doc.baseURI).href)]) check(await picture(src), `${at}: зураг нээгдсэнгүй: ${src}`);
     }
   }
-  line(`${name}: ${ids.length} бүлэг, ${bad.length - from ? bad.length - from + ' алдаа' : 'зөв'}`, bad.length - from ? 'bad' : 'ok');
+  line(`${name}: ${ids.length} бүлэг шалгалаа, ${bad.length - from ? bad.length - from + ' алдаа' : 'зөв'}`, bad.length - from ? 'bad' : 'ok');
 }
-for (const b of bad) line(b, 'bad');
 $('sum').textContent = `Дууслаа: ${checks} шалгалт, ${bad.length} алдаа. Өргөн: ${WIDTHS.join(', ')} px.`;
 $('sum').className = bad.length ? 'bad' : 'ok';
 window.result = { checks, bad };
