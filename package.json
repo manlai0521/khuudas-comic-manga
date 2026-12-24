@@ -5,7 +5,9 @@
   "description": "Комик ба манга байршуулж уншдаг сайт",
   "type": "module",
   "scripts": {
-    "dev": "node dev.js"
+    "dev": "node dev.js",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:browser": "node tests/browser/serve.mjs"
   },
   "engines": {
     "node": ">=20.12"

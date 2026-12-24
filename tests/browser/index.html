@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Комик сайтын хөтөчийн тест</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;padding:20px;max-width:900px}
+h1{font-size:24px;margin:0 0 6px}
+#sum{font-weight:700;font-size:18px;margin:12px 0}
+li{margin:4px 0}.bad{color:light-dark(#b3261e,#ff8a80)}.ok{color:light-dark(#1b6e34,#7bd88f)}
+#box{position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden}
+iframe{border:0;height:900px}
+</style>
+</head>
+<body>
+<h1>Комик сайтын хөтөчийн тест</h1>
+<p>Комик бүрийн бүх бүлгийг утас, таблет, компьютерын өргөнөөр нээж, зураг ачаалагдсан эсэх, бичвэр багтсан эсэхийг жинхэнэ хөтөч дээр хэмжинэ.</p>
+<div id="sum" role="status">Шалгаж байна…</div>
+<ul id="log"></ul>
+<div id="box" aria-hidden="true"><iframe id="f" title="Шалгаж буй хуудас"></iframe></div>
+<script type="module">
+const WIDTHS = (new URLSearchParams(location.search).get('w') || '320,360,390,430,601,768,1280').split(',').map(Number);
+const $ = (id) => document.getElementById(id), root = new URL('../../', location.href);
+let checks = 0, f = $('f'); const bad = [];
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const check = (ok, msg) => { checks++; if (!ok) { bad.push(msg); line(msg, 'bad'); } };
+const line = (t, cls) => { const li = document.createElement('li'); li.textContent = t; li.className = cls; $('log').append(li); };
+/* хуудас бүрд шинэ iframe: hash солих түүх хуримтлагдаж, дараагийн хуудас гацахаас сэргийлнэ */
+const load = (url) => new Promise((ok, no) => { const n = f.cloneNode(); n.src = url; n.onload = () => ok(n.contentWindow); f.replaceWith(n); f = n; setTimeout(() => no(new Error('timeout')), 30000); });
+const go = async (win, id) => { win.location.replace(win.location.href.split('#')[0] + '#' + id); for (let i = 0; i < 100 && (win.document.getElementById('rd').hidden !== (id === 'home') || (id !== 'home' && !win.document.getElementById('rt').textContent.startsWith(id.slice(2) + '.'))); i++) await wait(10); await win.document.fonts.ready; await wait(5); };
+
+/* бичвэр нь өөрийн хүрээнээс хэдэн px гарсан */
+function spill(e) { const g = e.ownerDocument.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(), r = e.getBoundingClientRect(); return Math.max(r.left - t.left, t.right - r.right, r.top - t.top, t.bottom - r.bottom); }
+/* Самбар доторх бөмбөлгүүд: эргүүлээгүй хайрцгаар нь хэмжинэ */
+function boxes(pan) {
+  return [...pan.querySelectorAll('.b')].map((e) => {
+    const t = getComputedStyle(e).translate.split(' ').map((v) => (v.endsWith('%') ? (parseFloat(v) / 100) * e.offsetWidth : parseFloat(v) || 0));
+    const mix = getComputedStyle(e).translate.match(/calc\((-?[\d.]+)% ([+-]) (-?[\d.]+)px\)\s*(-?[\d.]+)?/);
+    const x = mix ? (mix[1] / 100) * e.offsetWidth + (mix[2] === '-' ? -mix[3] : +mix[3]) : t[0], y = mix ? +(mix[4] || 0) : t[1] || 0;
+    return { e, x: e.offsetLeft + x, y: e.offsetTop + y, w: e.offsetWidth, h: e.offsetHeight, over: spill(e), text: e.textContent };
+  });
+}
+function measure(doc, at) {
+  for (const p of doc.querySelectorAll('.pan')) {
+    const B = boxes(p), W = p.clientWidth, H = p.clientHeight, n = `${at}, ${+p.dataset.i + 1}-р самбар`;
+    B.forEach((b, i) => {
+      check(b.x > -2 && b.y > -2 && b.x + b.w < W + 2 && b.y + b.h < H + 2, `${n}: самбараас гарсан: ${b.text}`);
+      check(b.over <= 1, `${n}: үг хүрээнээсээ гарсан: ${b.text}`);
+      for (const o of B.slice(i + 1)) check(Math.min(b.x + b.w, o.x + o.w) - Math.max(b.x, o.x) < 3 || Math.min(b.y + b.h, o.y + o.h) - Math.max(b.y, o.y) < 3, `${n}: давхцсан: ${b.text} × ${o.text}`);
+    });
+  }
+}
+const seen = new Map();
+const picture = (src) => seen.get(src) ?? seen.set(src, new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = src; })).get(src);
+
+const san = await load(new URL('khuudas-san.html', root)); await wait(1500);
+const cards = [...san.document.querySelectorAll('#grid a.card')];
+check(cards.length >= 11, `Комикийн санд ${cards.length} комик харагдаж байна`);
+for (const c of cards) check(await picture(c.querySelector('img').src), `Хавтас нээгдэхгүй: ${c.textContent}`);
+const pages = [['Нүүр хуудас', root.href], ...cards.map((c) => [c.querySelector('h3').textContent, c.href])];
+for (const w of WIDTHS) {
+  f.style.width = w + 'px';
+  await load(new URL('khuudas-san.html', root)); await wait(300);
+  check(f.contentDocument.documentElement.scrollWidth <= w, `Комикийн сан ${w} px: хуудас хажуу тийш гүйж байна`);
+}
+for (const [name, url] of pages) {
+  const from = bad.length;
+  f.style.width = WIDTHS[0] + 'px';
+  let win; try { win = await load(url.split('#')[0]); } catch { check(false, `${name}: нээгдсэнгүй`); continue; }
+  const doc = win.document, ids = [...doc.querySelectorAll('.ch')].map((b) => b.dataset.c);
+  win.addEventListener('error', (e) => check(false, `${name}: скриптийн алдаа: ${e.message}`));
+  check(ids.length > 0, `${name}: бүлгийн жагсаалт хоосон (скрипт ажиллаагүй)`);
+  try { await Promise.all(['500', '900'].map((k) => doc.fonts.load(`${k} 16px Rubik`, 'аөү'))); } catch {}
+  for (const w of WIDTHS) {
+    $('sum').textContent = `Шалгаж байна: ${name}, ${w} px… (нийт 10 минут орчим, энэ цонхыг нээлттэй байлгаарай)`;
+    f.style.width = w + 'px';
+    await go(win, 'home');
+    check(doc.documentElement.scrollWidth <= w, `${name}, нүүр, ${w} px: хуудас хажуу тийш гүйж байна`);
+    for (const id of ids) {
+      await go(win, id);
+      const at = `${name}, ${w} px, ${id}`;
+      check(doc.querySelectorAll('.pan').length > 0, `${at}: самбар алга`);
+      check(doc.documentElement.scrollWidth <= w, `${at}: хуудас хажуу тийш гүйж байна`);
+      measure(doc, at);
+      if (w === WIDTHS[0]) for (const src of [...[...doc.querySelectorAll('.pan img')].map((i) => i.src), ...[...doc.querySelectorAll('.pan image')].map((i) => new URL(i.getAttribute('href'), doc.baseURI).href)]) check(await picture(src), `${at}: зураг нээгдсэнгүй: ${src}`);
+    }
+  }
+  line(`${name}: ${ids.length} бүлэг шалгалаа, ${bad.length - from ? bad.length - from + ' алдаа' : 'зөв'}`, bad.length - from ? 'bad' : 'ok');
+}
+$('sum').textContent = `Дууслаа: ${checks} шалгалт, ${bad.length} алдаа. Өргөн: ${WIDTHS.join(', ')} px.`;
+$('sum').className = bad.length ? 'bad' : 'ok';
+window.result = { checks, bad };
+</script>
+</body>
+</html>
