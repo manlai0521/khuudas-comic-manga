@@ -1,4 +1,4 @@
-import { readLibrary, mutate, deleteFiles, checkKey, mode, isFileUrl, HttpError } from '../lib/store.js';
+import { readLibrary, mutate, deleteFiles, checkKey, mode, isFileUrl, HttpError } from './store.js';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {

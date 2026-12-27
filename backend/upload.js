@@ -1,7 +1,7 @@
 // Зургийг хөтчөөс шууд Vercel Blob руу байршуулах эрх (token) олгоно.
 // Ингэснээр 4.5 MB-ийн функцийн хязгаарт баригдахгүй.
 import { handleUpload } from '@vercel/blob/client';
-import { checkKey, mode } from '../lib/store.js';
+import { checkKey, mode } from './store.js';
 
 export async function POST(request) {
   if (mode() !== 'blob') return Response.json({ error: 'not_configured' }, { status: 503 });
