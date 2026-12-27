@@ -6,13 +6,13 @@ import path from 'node:path';
 
 try { process.loadEnvFile('.env.local'); } catch {}
 
-const { GET, POST } = await import('./api/library.js');
-const upload = await import('./api/upload.js');
-const { checkKey, mode, saveLocalFile } = await import('./lib/store.js');
+const { GET, POST } = await import('./library.js');
+const upload = await import('./upload.js');
+const { checkKey, mode, saveLocalFile } = await import('./store.js');
 
 const PORT = +process.env.PORT || 3000;
 const PUB = path.resolve('.');
-const HIDDEN = /(^|\/)(\.[^/]*|node_modules|api|lib|dev\.js|package(-lock)?\.json)(\/|$)/;
+const HIDDEN = /(^|\/)(\.[^/]*|node_modules|api|backend|package(-lock)?\.json)(\/|$)/;
 const FILES = path.resolve('.data/files');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 
